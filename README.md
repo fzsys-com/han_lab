@@ -42,6 +42,27 @@ python tools/z24_version.py         # 逐卷对校 + 记录级比对 → records
 python tools/z24_collation_build.py # 汇总整理 → data/output/collation_ui.json / collation.js / collation.csv
 ```
 
+## 永乐大典批次（四库全书本 vs 永乐大典残本）：可选，仓库已含产物
+
+对照源为 huaxia-center-beta 项目的 `lib`（只读扫描，不写入该项目）：其中
+`子/类书/永乐大典残本/` 为《永乐大典》残本 OCR 文本（对照方），带「钦定四库全书」
+题名的 MD 为四库全书本（被校方）；`史/目录/` 下两本《永乐大典》书目著录不作正文。
+
+```bash
+.venv/bin/python tools/yongle_norm.py          # 只读归一化 → data/yongle_work/（gitignore）
+.venv/bin/python tools/yongle_collation_build.py prep
+gcc -O2 -o /tmp/yongle_anchor tools/yongle_anchor.c
+/tmp/yongle_anchor index data/yongle_work/siku_files.txt data/yongle_work/index.bin
+/tmp/yongle_anchor sort  data/yongle_work/index.bin data/yongle_work/index.sorted.bin
+/tmp/yongle_anchor query data/yongle_work/index.sorted.bin data/yongle_work/yongle_files.txt data/yongle_work/hits.csv
+.venv/bin/python tools/yongle_collation_build.py diff   # 锚定分段对齐 → data/output/yongle_collation.json
+.venv/bin/python tools/z24_collation_build.py           # 合并批次 → collation_ui.json / collation.js / collation.csv
+```
+
+方法：8 字片段锚定（C 程序建索引）→ 偏移一致分段 → 窗口逐字对齐（ratio ≥ 0.85、
+事件 ≤ 8 字、佐证阈值 ≥ 2~3 次）→ 与维基文库批次按（史书 + 类别 + 四库字 + 他本字）去重。
+前端勘误表「批次」列可筛选：维基文库 / 永乐大典。
+
 其余可按需运行的研究脚本见下文「工具脚本」。
 
 ---
@@ -113,6 +134,7 @@ han_lab/
 3. **四库全书勘误**：不限于天象的全书异文对照表。四库全书本（Kanripo）vs 他本（维基文库本），两本归一化简体并合并异体字形后逐字对校，
    按 改字 / 改字·违碍避讳 / 异文 / 他本多字 / 四库脱字 / 字形异体 分类；支持全文搜索、按史书与类别筛选、点表头排序、分页；
    默认视图列出全部自动校勘异文（隐藏「字形异体」）并置顶 14 条公开识别记录（来源标注于出处）。数据见 `collation.js` / `collation.csv`。
+   另有第二批「永乐大典」：四库全书本（huaxia lib 只读扫描）vs《永乐大典》残本，批次列可筛选，折叠按批次分开聚合。
 4. **方法说明**：十五类天象判据、版本与校勘、流水线、字段含义、去重规则、已知局限。
 
 ### 大表字段（24 列）
