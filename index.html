@@ -62,6 +62,7 @@ td.page{white-space:nowrap;color:#9fb3c8;font-family:ui-monospace,Consolas,monos
 .lvl.D{background:var(--D)} .lvl.E{background:var(--E)}
 .score{font-variant-numeric:tabular-nums;font-weight:600;margin-left:4px}
 .st{font-size:11.5px;white-space:nowrap}
+.st.已配对{color:#3fb950;font-weight:600}.st.未配对{color:#8b98a8}
 .st.local{color:#3fb950}.st.same_day_invisible{color:#79c0ff}.st.adjacent_visible{color:#d2a8ff}.st.adjacent{color:#a5a5a5}
 .st.repaired{color:#e3b341}.st.no_match{color:#8b98a8}.st.undated{color:#6e7681}
 .st.dated{color:#56d4dd}.st.no_ephem{color:#bc8cff}.st.ancient{color:#d2a8ff}
@@ -135,7 +136,7 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
       <select id="fStatus"><option value="">全部状态</option></select>
       <select id="fCap"><option value="">全部都城</option></select>
       <select id="sort">
-        <option value="perfect">按完美匹配优先</option>
+        <option value="paired">按已配对优先</option>
         <option value="year">按公元年 ↑</option>
         <option value="year_d">按公元年 ↓</option>
         <option value="id">按编号 ↑</option>
@@ -152,7 +153,6 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
           <th data-k="id">编号</th>
           <th data-k="obs_type">类型</th>
           <th data-k="phenomenon">天象</th>
-          <th data-k="perfect">完美匹配</th>
           <th data-k="dev_days">偏差(天)</th>
           <th data-k="book">史书·卷</th>
           <th data-k="era">朝代</th>
@@ -166,9 +166,9 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
           <th data-k="gz_day">干支日</th>
           <th data-k="phase_text">月相(记)</th>
           <th data-k="phase_calc">月相(推)</th>
-          <th data-k="phase_match">月相匹配</th>
           <th data-k="phase_dev">月相偏差(天)</th>
           <th data-k="status">状态</th>
+          <th data-k="place">地点</th>
           <th data-k="page">页码位置</th>
           <th data-k="text">原文（前后文）</th>
           <th data-k="corr">互证</th>
@@ -182,15 +182,15 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
   <!-- ================= 统计 ================= -->
   <section id="tab-stats" hidden>
     <div class="grid2">
-      <div class="panel"><h3>完美匹配 / 月相匹配分布</h3><div id="stMatch"></div></div>
-      <div class="panel"><h3>天象匹配状态分布</h3><div id="stStatus"></div></div>
+      <div class="panel"><h3>天象偏差值 / 月相偏差值分段分布</h3><div id="stMatch"></div></div>
+      <div class="panel"><h3>状态 / 明细 / 地点分布</h3><div id="stStatus"></div></div>
     </div>
     <div class="panel">
       <div class="chartctl" style="margin:0 0 8px">
         <span class="muted">图表天象类型</span>
         <select id="stType" style="background:#141a22;color:#e6edf3;border:1px solid #334155;border-radius:5px;padding:4px 8px"></select>
       </div>
-      <h3>按朝代 · 天象记载数量与完美匹配构成 <span class="muted" style="font-weight:400;font-size:12px">（柱高 = 记录条数，柱内分段 = 完美匹配 是 / 否 / 不适用；随上方类型筛选变化）</span></h3>
+      <h3>按朝代 · 天象记载数量与配对构成 <span class="muted" style="font-weight:400;font-size:12px">（柱高 = 记录条数，柱内分段 = 已配对 / 未配对；随上方类型筛选变化）</span></h3>
       <div class="legend" id="dynLegend"></div>
       <div class="chartbox" id="dynChart"></div>
     </div>
@@ -206,8 +206,8 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
       </div>
       <div class="chartbox" id="timeChart"></div>
     </div>
-    <div class="panel"><h3>按史书 <span class="muted" style="font-weight:400;font-size:12px">（统计全部类型；完美匹配 = 定位年无偏移 + 月相自洽 + 干支日与推算日食/月食同日，仅日食/月食适用，完美率 = 完美匹配 ÷ (是+否)；月相匹配率 = 月相匹配 是 ÷ (是+否)；天象命中 = 星历匹配（都城可见/不可见/邻日）；平均|偏差| = 已匹配日/月食记录（都城可见/同日不可见/邻日/反推校正）干支日与推算食日相差天数绝对值的均值，不含「无对应天象」记录；点表头可排序）</span></h3><div id="stBook"></div></div>
-    <div class="panel"><h3>按朝代 <span class="muted" style="font-weight:400;font-size:12px">（完美匹配 / 完美率 / 平均|偏差| 同上；点表头可排序）</span></h3><div id="stDyn"></div></div>
+    <div class="panel"><h3>按史书 <span class="muted" style="font-weight:400;font-size:12px">（统计全部类型；已配对 = 日/月食已与推算天象配对；天象偏差 0 = 推算食日与记载干支日同日；偏差 0 率 = 天象偏差 0 ÷ 已配对；平均|天象偏差| = 已配对记录干支日与推算食日差绝对值的均值；月相偏差 0 率 / 平均|月相偏差| 同理按月相偏差值统计；都城可见 = 地点字段为「都城可见」；无匹配 / 无法定年为 detail 明细；点表头可排序）</span></h3><div id="stBook"></div></div>
+    <div class="panel"><h3>按朝代 <span class="muted" style="font-weight:400;font-size:12px">（已配对 / 天象偏差 0 / 月相偏差指标同上；点表头可排序）</span></h3><div id="stDyn"></div></div>
     <div class="panel"><h3>高频年号（前 20）</h3><div id="stEra"></div></div>
   </section>
 
@@ -285,34 +285,33 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
       ③ 得到候选日 j 后，查该年该日（±1 天）在十三座都城的日食目录中是否存在日食、都城是否可见。<br>
       ④ 若 Y±2 年内无匹配，再在 |Δ|∈[3,10] 年寻找「同日·都城可见（或同日有食）」的强匹配，称 <b>天象反推校正</b>（repaired）。<br>⑤ 其余十三类（彗星…星见、中星）：无星历可比，只用「月份 + 干支日」历日指纹（＋月序中气）定到具体日期，不要求天象存在；无干支日者只保留年号纪年。五星聚、月犯星、日变、月变、妖星、天变、瑞星、星见、中星 与彗星、客星、流星、五星 同走这一路径。上古 13 条（三皇五帝至夏）无绝对纪年，公元年/月/日留空，仅保留可考的年数（如黄帝五十年）、月、干支、朔，状态为「上古·待推算」，待后续推算还原。</p>
 
-      <h3>判定方式：完美匹配与偏差（不再计算置信度分数）</h3>
-      <p>每条记录只回答两个问题：<b>是否完全对得上</b>（完美匹配 是 / 否，表格前部与「类型·天象」并列），以及<b>差多少</b>（偏差 天）。不再把人为主观的加权分数相加成 0–100 的“置信度”。<br>
-      <b>完美匹配 = 是</b>：定位年与自述年一致（年偏移 0）且记载月相与推算月相自洽且干支日与实际推算的日食/月食同日（偏差 0）；不要求都城可见。<b>完美匹配 = 否</b>：有星历比对但上述条件未全满足。<b>—</b>：非星历类（日食/月食以外的十三类：彗星、客星、流星、五星、五星聚、月犯星、日变、月变、妖星、天变、瑞星、星见、中星）及上古无纪年记录，不做完美匹配。日食/月食即使「无对应天象」或「无法定年」也记为「否」——不满足同日条件即非完美匹配。<br>
-      <b>偏差（天）</b>：只对日食/月食给出（其余类型留空 —），按匹配结果分两种口径：<br>① <b>已匹配</b>（都城可见 / 同日有食·都城不可见 / 邻日 / 天象反推校正）：偏差 = 实际推算的日食/月食地方日 − 记载干支所定之日，正数表示天象晚于所记，负数表示早于所记，0 为同日。因为匹配只接受同日或邻日，这类偏差<b>只可能是 0、+1、−1</b>（「邻日」就是 ±1）——这是筛选条件决定的，不是数据只差这么多。<br>② <b>无对应天象</b>（自述年 ±2 年内没有同日/邻日的日食/月食）：先用干支 + 月相/月份定出候选历日 j，再取同年邻近<b>最近一次同类食日</b>与 j 之差，即「按干支历日这一天并非食日，最近的日食/月食在多少天前/后」。这类偏差可为 ±2 ~ ±89 天，且绝大多数是 <b>±29 / ±30 / ±58 / ±60 / ±88 天</b>——朔望周期 29.53 天的整数倍，说明候选历日落在朔望月中的非朔/非望位置，正好错开食限。偏差必不为 0，完美匹配为「否」。无候选历日（无法定年，或年内无干支朔晦自洽之日）仍留空（—）。<br>（偏差≠0 的数值在表中以橙色显示；点行展开详情可看到候选日、最近食日与月相自洽情况。）<br>
-      <b>月相匹配 / 月相偏差(天)</b>：见「拆分指标」（与前面「偏差(天)」的区别：前者衡量记载月相与本朔望月的吻合，后者衡量日食/月食推算日与干支日的差距）。<br>
-      <b>状态列</b>取代了原来的评分等级，直接给出比对结果类别（都城可见 / 同日不可见 / 邻日 / 反推校正 / 无对应 / 历日可定 / 无星历可比 / 无法定年）。</p>
+      <h3>判定方式：配对与偏差（不再计算置信度分数）</h3>
+      <p>每条记录只回答两个问题：<b>是否与实际推算天象配对</b>（状态 已配对 / 未配对），以及<b>差多少</b>（天象偏差值、月相偏差值，以天为单位的有符号数，0 表示完全匹配）。不再把人为主观的加权分数相加成 0–100 的“置信度”。<br>
+      <b>状态</b>：日食/月食在自述年 ±2 年内（及反推校正 ±3~10 年）找到同日/邻日推算食即为「已配对」，其余（无对应天象、无法定年、非星历类等）为「未配对」；原细分状态（都城可见 / 同日不可见 / 邻日 / 反推校正 / 无对应 / 历日可定 / 无星历可比 / 上古）保留为 <b>detail</b> 字段，见「各状态含义」。<br>
+      <b>天象偏差值（天）</b>：只对日食/月食给出（其余类型留空 —），正数表示推算天象晚于所记，负数表示早于所记，0 为同日。<br>① <b>已配对</b>：偏差 = 实际推算的日食/月食地方日 − 记载干支所定之日；匹配只接受同日或邻日，故这类偏差<b>只可能是 0、+1、−1</b>——这是筛选条件决定的，不是数据只差这么多。<br>② <b>未配对（无对应天象）</b>：先用干支 + 月相/月份定出候选历日 j，再取同年邻近<b>最近一次同类食日</b>与 j 之差。这类偏差可为 ±2 ~ ±89 天，且绝大多数是 <b>±29 / ±30 / ±58 / ±60 / ±88 天</b>——朔望周期 29.53 天的整数倍，说明候选历日落在朔望月中的非朔/非望位置，正好错开食限。无候选历日（无法定年，或年内无干支朔晦自洽之日）仍留空（—）。<br>
+      <b>月相偏差值（天）</b>：见「拆分指标」（与天象偏差值的区别：前者衡量记载月相与本朔望月的吻合，后者衡量推算食日与干支日的差距）。<br>
+      <b>地点</b>：已配对的日/月食按推算食在各城市的可见性判定——<b>都城可见</b>（当朝都城可见）、<b>边境报告</b>（都城不可见、仅北方边境都城大同/上京/会宁可见）、<b>某城报告</b>（都城不可见、仅一他城可见）、<b>多地可见</b>（都城不可见、≥2 他城可见）、<b>都城不可见</b>（无中国城市可见）；未配对记录地点留空。罗马/马德里/华盛顿/贝尔格莱德等标志性外国城市的可见性保留在 vis_cities 中，供未来时空偏置分析，不参与地点判定。</p>
 
       <h3>拆分指标（大表新增列）</h3>
       <p><b>类型 / 天象</b>：类型为天象种类，共十五类——<b>日食</b>（日有食之/日食/日蝕；含「日當食不虧/不食」的预推未食记录）、<b>月食</b>（月食/月蝕/月有食之/月當食，含「月當食雲隂不見/不食」；月掩行星另归月犯星）、<b>彗星</b>（彗星、彗出/彗見、星孛、孛星、孛于、長星、蓬星、蚩尤旗）、<b>客星</b>（客星）、<b>流星</b>（流星/星流/星隕/隕星/星墜/星如雨/隕石/石隕/星散）、<b>五星</b>（太白、熒惑、歲星/歳星、填星/鎮星、辰星 的晝見/經天/守/入/犯/凌/掩/逆行/留/失行/出東方/行在/合/聚/相犯 等，含两星相犯、相合）、<b>五星聚</b>（五星聚/五星合/五星會/五星連珠/五星並聚，以及太白-熒惑-歲星-填星-辰星 多星聚于某宿，如「五星聚于東井」「熒惑太白合于東井」「五星聚於張」）、<b>月犯星</b>（月犯/月掩/月食/月入/月奄 行星与星宿：月犯心大星、月掩軒轅大星、月食熒惑、月入畢、月犯建星等）、<b>日变</b>（日中黑子/黑氣/烏、日色赤青白黃/無光、日暈/重暈/兩珥/背氣、日鬥、日再中、數日並出、白虹貫日/虹蜺彌天 等）、<b>月变</b>（月變色/無光/重輪/芒角/生齒/月暈/兩珥/五色 等）、<b>妖星</b>（天狗、枉矢）、<b>天变</b>（天裂、天開、天鳴、天鼓鳴、天有聲、無雲而雷、天雨血/毛/土/塵/草 等）、<b>瑞星</b>（景星、瑞星、德星、含譽、周伯）、<b>星见</b>（星晝見、眾星晝見、列星晝見、老人星見）、<b>中星</b>（上古尧典四仲中星：日中星鸟、日永星火、夜中星虚、日短星昴，出自《史记·五帝本纪》，用于推定上古节气与年代）。天象为从原文抽取的关键断言，如「日有食之既」「五星聚于東井」「月犯心中央大星」「白虹貫日」「日中有黑子」「彗星見于東方」「太白晝見」「熒惑守心」「流星大如斗」。志书中的星官占文、历志算法文句由「须紧邻年号/年月/干支日期锚点」规则滤去（「占曰…」占辞、四库考证「○按…」、「乙巳占」书名、删述性文字如「不言五星聚」等另行排除）。<br>
       <b>公元年 / 月 / 日</b>：定位到的实际天象日期（儒略历），年字段为天文纪年，<b>负数即公元前</b>（如 −204 = 公元前 205 年）；未匹配到天象的记录只给自述年，月、日留空。<br>
       <b>干支年 / 月 / 日</b>：年由公元年换算（公元 4 年为甲子，负年份同样取模）；日即原文所记干支日；月按节气（太阳黄经，立春起寅月）定月支、以年干五虎遁定月干，需有定位日期方可推算，否则留空。<br>
       <b>月相(记)</b>：原文所记月相（朔 / 晦 / 先晦一日 / 先晦二日 / 二日 / 三日 / 望），未记则空；<b>月相(推)</b>：按定位日在该朔望月中的日序推算（朔 = 第 1 日，晦 = 末 1 日，上弦 ≈ 第 7–8 日，望 ≈ 第 15–16 日，下弦 ≈ 第 22–23 日）。<br>
-      <b>月相匹配 / 月相偏差(天)</b>：把记载月相换算成「该月相所对应的推算日」——朔 → 推算朔日，晦 → 朔前一日，先晦一日 → 朔前二日，望 → 推算望日（满月地方日）；偏差 = 记载定位日 − 该推算日，<b>0 为完全吻合</b>，负数表示记载早于推算、正数晚于推算；<b>月相匹配 = 是 当且仅当偏差为 0</b>（否则为否）；原文未记月相或无定位日期则为空（—）。汉代日食多记「晦」，定位日恰在天文朔日，故偏差 +1、匹配为否——这正是历法后天一日的直接度量。<br>
-      <b>完美匹配</b>：是 = 定位年与自述年一致（偏移 0）且记载月相与推算月相自洽且干支日与实际日食同日（偏差 0）；不要求都城一定可见。<br>
-      <b>偏差（天）</b>：只对日食/月食给出（其余类型留空 —），按匹配结果分两种口径：<br>① <b>已匹配</b>（都城可见 / 同日有食·都城不可见 / 邻日 / 天象反推校正）：偏差 = 实际推算的日食/月食地方日 − 记载干支所定之日，正数表示天象晚于所记，负数表示早于所记，0 为同日。因为匹配只接受同日或邻日，这类偏差<b>只可能是 0、+1、−1</b>（「邻日」就是 ±1）——这是筛选条件决定的，不是数据只差这么多。<br>② <b>无对应天象</b>（自述年 ±2 年内没有同日/邻日的日食/月食）：先用干支 + 月相/月份定出候选历日 j，再取同年邻近<b>最近一次同类食日</b>与 j 之差，即「按干支历日这一天并非食日，最近的日食/月食在多少天前/后」。这类偏差可为 ±2 ~ ±89 天，且绝大多数是 <b>±29 / ±30 / ±58 / ±60 / ±88 天</b>——朔望周期 29.53 天的整数倍，说明候选历日落在朔望月中的非朔/非望位置，正好错开食限。偏差必不为 0，完美匹配为「否」。无候选历日（无法定年，或年内无干支朔晦自洽之日）仍留空（—）。<br>（偏差≠0 的数值在表中以橙色显示；点行展开详情可看到候选日、最近食日与月相自洽情况。）<br>
-      <b>非星历类（除日食/月食外的十三类：彗星、客星、流星、五星、五星聚、月犯星、日变、月变、妖星、天变、瑞星、星见、中星）</b>：无星历可比对，不做完美匹配与偏差判定（显示 —）；其定年精度只分两档——「历日可定·无星历比对」（有月份+干支日，由历日指纹定到具体日期）与「无星历可比·仅纪年」（只有年号纪年），见状态列。上古 13 条为「上古·待推算」，公元纪年留空。<br>
+      <b>月相偏差值（天）</b>：把记载月相换算成「该月相所对应的推算日」——朔 → 推算朔日，晦 → 朔前一日，先晦一日 → 朔前二日，望 → 推算望日（满月地方日）；偏差 = 记载定位日 − 该推算日，<b>0 为完全吻合</b>，负数表示记载早于推算、正数晚于推算；原文未记月相或无定位日期则为空（—）。汉代日食多记「晦」，定位日恰在天文朔日，故偏差 +1——这正是历法后天一日的直接度量。<br>
+      <b>天象偏差值（天）</b>：见「判定方式」；偏差≠0 的数值在表中以橙色显示；点行展开详情可看到候选日、最近食日、地点与月相自洽情况。<br>
+      <b>非星历类（除日食/月食外的十三类：彗星、客星、流星、五星、五星聚、月犯星、日变、月变、妖星、天变、瑞星、星见、中星）</b>：无星历可比对，不做星历配对与偏差判定（天象偏差值 / 月相偏差值显示 —）；其定年精度只分两档——「历日可定·无星历比对」（有月份+干支日，由历日指纹定到具体日期）与「无星历可比·仅纪年」（只有年号纪年），见 detail 字段。上古 13 条为「上古·待推算」，公元纪年留空。<br>
       <b>互证</b>：同一天象在其余史书中的记载不单列，书名按成书先后列于此（如某条春秋日食仅见《汉书·五行志》，则《元史》《宋史》《隋书》入互证）；同书内本纪与志表重复时以本纪为主。
 
-      <h3>各状态含义</h3>
-      <p><span class="st local">都城可见</span> 自述年前后 2 年内找到干支（朔晦/望）自洽且都城可见的日食或月食；<span class="st same_day_invisible">同日有食·都城不可见</span> 同日确有日食/月食但都城不在可见带（史官据奏报/旧史，或月食为半影食等）；<span class="st adjacent_visible">邻日有食·可见</span> 干支与天文日差一天（邻日）且可见；<span class="st adjacent">邻日有食</span> 邻日有食但不可见；<span class="st repaired">天象反推校正</span> 自述年 ±3~10 年内才找到强匹配，提示原文纪年/传抄有误；<span class="st no_match">无对应天象</span> 自述年及邻近均无对应日食/月食；<span class="st dated">历日可定·无星历比对</span> 非星历类十三种（彗星/客星/流星/五星/五星聚/月犯星/日变/月变/妖星/天变/瑞星/星见/中星）记有月份+干支日，由历日指纹定到具体日期（不与星历比对）；<span class="st no_ephem">无星历可比·仅纪年</span> 有年号纪年但无干支日可定期；<span class="st undated">无法定年</span> 卷首无年号可依；<span class="st ancient">上古·待推算</span> 上古（三皇五帝至夏）天象，无绝对公元纪年，公元年/月/日留空，仅保留原文可考的年数/月/干支/朔，供后续推算还原。</p>
+      <h3>状态与明细含义</h3>
+      <p><span class="st 已配对">已配对</span> 日/月食已与实际推算天象配对（自述年 ±2 年内同日/邻日，或反推校正 ±3~10 年强匹配）；<span class="st 未配对">未配对</span> 未配上推算天象（无对应天象 / 无法定年 / 非星历类 / 上古）。下表为 <b>detail</b> 明细：<span class="st local">都城可见</span> 自述年前后 2 年内找到干支（朔晦/望）自洽且都城可见的日食或月食；<span class="st same_day_invisible">同日有食·都城不可见</span> 同日确有日食/月食但都城不在可见带（史官据奏报/旧史，或月食为半影食等）；<span class="st adjacent_visible">邻日有食·可见</span> 干支与天文日差一天（邻日）且可见；<span class="st adjacent">邻日有食</span> 邻日有食但不可见；<span class="st repaired">天象反推校正</span> 自述年 ±3~10 年内才找到强匹配，提示原文纪年/传抄有误；<span class="st no_match">无对应天象</span> 自述年及邻近均无对应日食/月食；<span class="st dated">历日可定·无星历比对</span> 非星历类十三种（彗星/客星/流星/五星/五星聚/月犯星/日变/月变/妖星/天变/瑞星/星见/中星）记有月份+干支日，由历日指纹定到具体日期（不与星历比对）；<span class="st no_ephem">无星历可比·仅纪年</span> 有年号纪年但无干支日可定期；<span class="st undated">无法定年</span> 卷首无年号可依；<span class="st ancient">上古·待推算</span> 上古（三皇五帝至夏）天象，无绝对公元纪年，公元年/月/日留空，仅保留原文可考的年数/月/干支/朔，供后续推算还原。</p>
 
       <h3>已知局限</h3>
       <p>· 志书跨朝引述时，状态机以「年号 + 年数」的最近合法实例定年，个别条目仍可能错位；<br>
       · 本纪跨卷处若卷首未出现年号，开头数条年号为「承前推得」或无法定年；<br>
-      · 日食/月食目录按十三城计算，都城之外的观测点（如行在、叛军控制区）不计；<br>
+      · 日食/月食目录按十六城计算（12 中国城 + 罗马/马德里/华盛顿/贝尔格莱德标志性外国城市），都城之外的中国观测点（如行在、叛军控制区）不计；<br>
       · 月食目录以望（冲）时刻的地影几何半径判定，本影食与半影食均收录，半影食难以目验（匹配时优先本影食）；食甚在地方时 0–9 时的月食，史书多系于前一日夜间，按同一夜同日处理；<br>· 「无对应天象」记录的偏差不是“观测差”，而是干支+月相所定候选历日到同类最近一次食日的距离（多为 29/30 天的倍数，即候选日在朔望月中错开了朔/望）；只取自述年 ±2 年内、同类型（日食对日食、月食对月食）的食日，且要求候选日能被干支+月相/月份唯一确定，因此无对应天象的 297 条中只有 172 条给出该偏差；<br>
-      · 除日食/月食外的十三类没有星历（无彗星/客星轨道表，五星聚与月犯星暂未做行星/月球位置核算），仅按历日指纹与纪年定年，不参与完美匹配判定；五星聚、日变、月变等常只记到年月，定位到「年」后状态为「无星历可比·仅纪年」；<br>· 月犯星只收常见星官/行星名（二十八宿、大角、軒轅、太微、羽林、建星等约 80 个名），「月犯某星」中的生僻星名可能漏收；<br>· 新增类目的现象断言由「紧邻年月/干支锚点」规则从志书占文中筛出，仍可能混入少量志书列表式占辞（如「月暈有赦…」），可结合状态列与原文判读；<br>
-      · 志书占文/历法理论文句靠「日期锚点紧邻」过滤，仍可能有个别误收；<br>· 上古 13 条（三皇五帝至夏）取自《史记·五帝本纪》四仲中星、《后汉书·天文志》三皇五星连珠、《晋书·律历志》颛顼五星会、《宋书·符瑞志》黄帝/尧/舜景星与文王五星聚房、宋书黄帝天雾，以及《新唐书》《宋史》《元史》追述的夏仲康日食；其中符瑞志所载多带传说/祥瑞色彩，未必为严格天文观测，仅供参考；<br>· 去重以「同一定位日/年+月+干支+天象目标」判定同一事件，极少数同年同月且天象目标表述不同者可能未合并或误并，可结合互证字段与原文核对；<br>· 《史记》为纪传体通史且无年号体系（共 29 条，均为非星历类：含尧典四仲中星 4 条、秦 8、春秋 9、战国 8）：按篇目归入早期朝代——本纪归「秦」（秦始皇本纪等；高祖/吕太后/孝文/孝景/孝武本纪归西汉）、年表按篇名归「春秋」（十二诸侯年表）或「战国」（六国年表）、世家按篇名归「春秋」或「战国」（赵/魏/韩/田敬仲完世家）；因其纪年只用「N年」不系年号，绝大部分无法定年（状态为无法定年），仅作早期天象存录，不参与完美匹配判定。《史记》八书（礼乐律历天官封禅等）为理论/占书，未纳入抽取。</p>
+      · 除日食/月食外的十三类没有星历（无彗星/客星轨道表，五星聚与月犯星暂未做行星/月球位置核算），仅按历日指纹与纪年定年，不参与星历配对判定；五星聚、日变、月变等常只记到年月，定位到「年」后状态为「无星历可比·仅纪年」；<br>· 月犯星只收常见星官/行星名（二十八宿、大角、軒轅、太微、羽林、建星等约 80 个名），「月犯某星」中的生僻星名可能漏收；<br>· 新增类目的现象断言由「紧邻年月/干支锚点」规则从志书占文中筛出，仍可能混入少量志书列表式占辞（如「月暈有赦…」），可结合状态列与原文判读；<br>
+      · 志书占文/历法理论文句靠「日期锚点紧邻」过滤，仍可能有个别误收；<br>· 上古 13 条（三皇五帝至夏）取自《史记·五帝本纪》四仲中星、《后汉书·天文志》三皇五星连珠、《晋书·律历志》颛顼五星会、《宋书·符瑞志》黄帝/尧/舜景星与文王五星聚房、宋书黄帝天雾，以及《新唐书》《宋史》《元史》追述的夏仲康日食；其中符瑞志所载多带传说/祥瑞色彩，未必为严格天文观测，仅供参考；<br>· 去重以「同一定位日/年+月+干支+天象目标」判定同一事件，极少数同年同月且天象目标表述不同者可能未合并或误并，可结合互证字段与原文核对；<br>· 《史记》为纪传体通史且无年号体系（共 29 条，均为非星历类：含尧典四仲中星 4 条、秦 8、春秋 9、战国 8）：按篇目归入早期朝代——本纪归「秦」（秦始皇本纪等；高祖/吕太后/孝文/孝景/孝武本纪归西汉）、年表按篇名归「春秋」（十二诸侯年表）或「战国」（六国年表）、世家按篇名归「春秋」或「战国」（赵/魏/韩/田敬仲完世家）；因其纪年只用「N年」不系年号，绝大部分无法定年（状态为无法定年），仅作早期天象存录，不参与星历配对判定。《史记》八书（礼乐律历天官封禅等）为理论/占书，未纳入抽取。</p>
     </div>
   </section>
 </div>
@@ -328,11 +327,13 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
   var RAW = (typeof window.__RECORDS__ !== 'undefined') ? window.__RECORDS__ : [];
   var DATA = RAW;
 
-  var STATUS_CN = {
+  var STATUS_CN = { '已配对':'已配对', '未配对':'未配对' };
+  var DETAIL_CN = {
     local:'都城可见', same_day_invisible:'同日有食·都城不可见', adjacent_visible:'邻日有食·可见',
     adjacent:'邻日有食', repaired:'天象反推校正', no_match:'无对应天象', undated:'无法定年',
     dated:'历日可定·无星历比对', no_ephem:'无星历可比·仅纪年', ancient:'上古·待推算'
   };
+  var PLACE_ORDER = ['都城可见', '边境报告', '某城报告', '多地可见', '都城不可见'];
   var TYPE_ORDER = ['日食','月食','彗星','客星','流星','五星','五星聚','月犯星','日变','月变','妖星','天变','瑞星','星见','中星'];
   var BOOK_ORDER = ['史记','汉书','后汉书','三国志','晋书','宋书','南齐书','梁书','陈书','魏书','北齐书','周书','隋书','南史','北史','旧唐书','新唐书','旧五代史','新五代史','宋史','辽史','金史','元史','明史'];
   // 朝代按时间从早到晚（上古/夏/春秋/战国/秦…；并列政权按立国先后：北魏386→刘宋420…；辽916→宋960→金1115）
@@ -370,7 +371,7 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
   fillSelect(document.getElementById('fType'), TYPE_ORDER.filter(function(t){ return DATA.some(function(r){return r.obs_type===t;}); }));
 
   // ---------------- 状态与筛选 ----------------
-  var state = {q:'', book:'', type:'', dyn:'', status:'', cap:'', sort:'perfect', hsort:null, page:1, size:50, open:null};
+  var state = {q:'', book:'', type:'', dyn:'', status:'', cap:'', sort:'paired', hsort:null, page:1, size:50, open:null};
   var view = [];
 
   // 列取值与表头排序比较器（空值始终排最后）
@@ -384,6 +385,8 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
       case 'year': return (r.year===null||r.year===undefined) ? null : r.year;
       case 'gz': return (r.gz===null||r.gz===undefined) ? null : r.gz;
       case 'status': return Object.keys(STATUS_CN).indexOf(r.status);
+      case 'place': var pi = PLACE_ORDER.indexOf(r.place); return pi < 0 ? null : pi;
+      case 'detail': return DETAIL_CN[r.detail] || r.detail || '';
       case 'page': return r.pb || '';
       case 'text': return r.text || '';
       case 'corr': return r.corr || 0;
@@ -397,9 +400,7 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
       case 'gz_day': return r.gz_day || '';
       case 'phase_text': return r.phase_text || '';
       case 'phase_calc': return r.phase_calc || null;
-      case 'perfect': return r.perfect === '是' ? 1 : (r.perfect === '否' ? 0 : null);
       case 'dev_days': return (r.dev_days === null || r.dev_days === undefined) ? null : r.dev_days;
-      case 'phase_match': return r.phase_match === '是' ? 1 : (r.phase_match === '否' ? 0 : null);
       case 'phase_dev': return (r.phase_dev === null || r.phase_dev === undefined) ? null : r.phase_dev;
     }
     return null;
@@ -440,7 +441,7 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
       return true;
     });
     var cmp = {
-      perfect: function(a,b){ function pv(r){ return r.perfect==='是'?0:(r.perfect==='否'?1:2); } return (pv(a)-pv(b)) || (BOOK_ORDER.indexOf(a.book)-BOOK_ORDER.indexOf(b.book)) || (a.id<b.id?-1:1); },
+      paired: function(a,b){ function pv(r){ return r.status==='已配对' ? 0 : 1; } function dv(r){ return (r.dev_days===null||r.dev_days===undefined) ? 9999 : Math.abs(r.dev_days); } return (pv(a)-pv(b)) || (dv(a)-dv(b)) || (BOOK_ORDER.indexOf(a.book)-BOOK_ORDER.indexOf(b.book)) || (a.id<b.id?-1:1); },
       year: function(a,b){ var ya=(a.astro_year||a.year||99999), yb=(b.astro_year||b.year||99999); return ya-yb || (a.id<b.id?-1:1); },
       year_d: function(a,b){ var ya=(a.astro_year||a.year||-99999), yb=(b.astro_year||b.year||-99999); return yb-ya || (a.id<b.id?-1:1); },
       id: function(a,b){ return a.id<b.id?-1:1; },
@@ -461,35 +462,30 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
 
   function renderKpis(rows){
     var n = rows.length;
-    var hit = rows.filter(function(r){ return ['local','same_day_invisible','adjacent_visible','adjacent'].indexOf(r.status)>=0; }).length;
-    var rep = rows.filter(function(r){ return r.status==='repaired'; }).length;
-    var pf = rows.filter(function(r){ return r.perfect==='是'; }).length;
-    var pfN = rows.filter(function(r){ return r.perfect==='是' || r.perfect==='否'; }).length;
+    var paired = rows.filter(function(r){ return r.status==='已配对'; }).length;
+    var unpaired = rows.filter(function(r){ return r.status==='未配对'; }).length;
+    var zero = rows.filter(function(r){ return r.dev_days===0; }).length;
+    var devsP = rows.filter(function(r){ return r.status==='已配对' && r.dev_days!==null && r.dev_days!==undefined; }).map(function(r){ return r.dev_days; });
+    var mad = devsP.length ? (devsP.reduce(function(a,v){ return a + Math.abs(v); }, 0) / devsP.length) : 0;
+    var pdAll = rows.filter(function(r){ return r.phase_dev!==null && r.phase_dev!==undefined; });
+    var pdZero = pdAll.filter(function(r){ return r.phase_dev===0; }).length;
     var corr = rows.filter(function(r){ return (r.corr||0)>=1; }).length;
-    var nomatch = rows.filter(function(r){ return r.status==='no_match'; }).length;
-    var und = rows.filter(function(r){ return r.status==='undated'; }).length;
-    var dated = rows.filter(function(r){ return r.status==='dated'; }).length;
-    var noeph = rows.filter(function(r){ return r.status==='no_ephem'; }).length;
-    var pmY = rows.filter(function(r){ return r.phase_match==='是'; }).length;
-    var pmAll = rows.filter(function(r){ return r.phase_match==='是' || r.phase_match==='否'; }).length;
-    var devsM = rows.filter(function(r){ return r.dev_days!==null && r.dev_days!==undefined && r.status!=='no_match'; }).map(function(r){ return r.dev_days; });
-    var devsN = rows.filter(function(r){ return r.dev_days!==null && r.dev_days!==undefined && r.status==='no_match'; }).map(function(r){ return r.dev_days; });
-    var mad = devsM.length ? (devsM.reduce(function(a,v){ return a + Math.abs(v); }, 0) / devsM.length) : 0;
-    var madN = devsN.length ? (devsN.reduce(function(a,v){ return a + Math.abs(v); }, 0) / devsN.length) : 0;
-    var nzDev = devsM.filter(function(v){ return v !== 0; }).length;
+    function dCount(d){ return rows.filter(function(r){ return r.detail===d; }).length; }
     var arr = [
       [n, '当前记录数', '筛选后 / 总 ' + DATA.length, '#e6edf3'],
-      [pf, '完美匹配', '是 · 占 ' + (pfN ? (100*pf/pfN).toFixed(1) : '0') + '%（日/月食）', '#3fb950'],
-      [pmAll ? (100*pmY/pmAll).toFixed(1) + '%' : '—', '月相匹配率', '是 ' + pmY + ' / 有月相记载 ' + pmAll, '#58a6ff'],
-      [mad.toFixed(2) + ' 天', '平均|偏差|·已匹配', '已匹配 ' + devsM.length + ' 条，非零 ' + nzDev + ' 条' + (devsN.length ? '；无匹配 ' + devsN.length + ' 条均距 ' + madN.toFixed(1) + ' 天' : ''), '#d2a8ff'],
-      [hit, '天象命中', '星历匹配（日/月食）', '#3fb950'],
-      [dated, '历日可定', '无星历类·干支日定到具体日期', '#56d4dd'],
-      [noeph, '无星历可比', '无星历类·仅年号纪年', '#bc8cff'],
+      [paired, '已配对', '日/月食已与推算天象配对', '#3fb950'],
+      [zero, '天象偏差 0', '已配对中同日 · 占已配对 ' + (paired ? (100*zero/paired).toFixed(1) : '0') + '%', '#3fb950'],
+      [pdAll.length ? (100*pdZero/pdAll.length).toFixed(1) + '%' : '—', '月相偏差 0 率', '0 值 ' + pdZero + ' / 有月相偏差 ' + pdAll.length, '#58a6ff'],
+      [devsP.length ? mad.toFixed(2) + ' 天' : '—', '平均|天象偏差|·已配对', '已配对 ' + devsP.length + ' 条', '#d2a8ff'],
+      [unpaired, '未配对', '未与推算天象配对（明细见 detail）', '#8b98a8'],
+      [rows.filter(function(r){ return r.place==='都城可见'; }).length, '都城可见', '已配对中都城可见', '#79c0ff'],
+      [dCount('no_match'), '无对应天象', 'detail · 日/月食', '#8b98a8'],
+      [dCount('repaired'), '天象反推校正', 'detail · ±3~10 年强匹配', '#e3b341'],
+      [dCount('dated'), '历日可定', 'detail · 无星历类干支日定到具体日期', '#56d4dd'],
+      [dCount('no_ephem'), '无星历可比', 'detail · 仅年号纪年', '#bc8cff'],
+      [dCount('undated'), '无法定年', 'detail · 卷首/追述无年号', '#6e7681'],
+      [dCount('ancient'), '上古·待推算', 'detail · 公元纪年留空', '#d2a8ff'],
       [corr, '他书互证', '同一事件另见 ≥1 部书（已并入互证）', '#e3b341'],
-      [rep, '天象反推校正', '±3~10 年强匹配', '#e3b341'],
-      [nomatch, '无对应天象', '星历无对应（日/月食）', '#8b98a8'],
-      [und, '无法定年', '卷首/追述无年号', '#6e7681'],
-      [rows.filter(function(r){ return r.status==='ancient'; }).length, '上古·待推算', '三皇五帝至夏·公元纪年留空', '#d2a8ff'],
       [rows.filter(function(r){ return r.ver==='异'; }).length, '他本有异文', '与维基文库本对校文字有异', '#f0883a']
     ];
     document.getElementById('kpis').innerHTML = arr.map(function(a){
@@ -501,13 +497,9 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
   function rowHtml(r){
     var q = state.q.trim();
     function dash(v){ return (v === null || v === undefined || v === '') ? '—' : esc(v); }
-    var pf = (r.perfect === '是');
-    var pfTxt = (r.perfect === null || r.perfect === undefined) ? '<span class="muted">—</span>' : (pf ? '<span style="color:#3fb950;font-weight:600">是</span>' : '<span class="muted">否</span>');
     var dev = r.dev_days;
     var devTxt = (dev === null || dev === undefined) ? '—' : ((dev > 0 ? '+' : '') + dev);
     var devStyle = (dev === null || dev === undefined) ? ' style="color:#6b7683"' : (dev === 0 ? '' : ' style="color:#e3b341"');
-    var pm = r.phase_match;
-    var pmTxt = (pm === null || pm === undefined || pm === '') ? '<span class="muted">—</span>' : (pm === '是' ? '<span style="color:#3fb950;font-weight:600">是</span>' : '<span style="color:#e3b341">否</span>');
     var pd = r.phase_dev;
     var pdTxt = (pd === null || pd === undefined) ? '—' : ((pd > 0 ? '+' : '') + pd);
     var pdStyle = (pd === null || pd === undefined) ? ' style="color:#6b7683"' : (pd === 0 ? '' : ' style="color:#e3b341"');
@@ -515,7 +507,6 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
       '<td class="num">'+esc(r.id)+'</td>'+
       '<td class="num">'+dash(r.obs_type)+'</td>'+
       '<td class="txt" style="max-width:150px"><span class="t" style="max-width:150px">'+esc(r.phenomenon||'—')+'</span></td>'+
-      '<td class="num">'+pfTxt+'</td>'+
       '<td class="num"'+devStyle+'>'+devTxt+'</td>'+
       '<td class="num">'+esc(r.book_full||r.book)+'·卷'+esc(r.juan)+'<div class="muted" style="font-size:11px">'+esc(r.kind||'')+(r.edition?' · '+esc(r.edition):'')+'</div></td>'+
       '<td class="num">'+esc(r.dyn_label||'—')+'</td>'+
@@ -529,9 +520,9 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
       '<td class="num">'+dash(r.gz_day)+'</td>'+
       '<td class="num">'+dash(r.phase_text)+'</td>'+
       '<td class="num">'+dash(r.phase_calc)+'</td>'+
-      '<td class="num">'+pmTxt+'</td>'+
       '<td class="num"'+pdStyle+'>'+pdTxt+'</td>'+
       '<td>'+statusHtml(r.status)+'</td>'+
+      '<td class="num">'+(r.place ? esc(r.place) : '<span class="muted">—</span>')+'</td>'+
       '<td class="page">'+esc(r.pb||'—')+(r.pb_off!==null&&r.pb_off!==undefined?'<div class="muted">第'+(r.pb_off+1)+'字</div>':'')+'</td>'+
       '<td class="txt"><span class="t">'+(q?highlight(r.text,q):esc(r.text))+'</span></td>'+
       '<td class="corr">'+(r.corr?('另见 '+r.corr+' 书'):'—')+'</td>'+
@@ -571,7 +562,7 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
       '<b>日面距</b><span>'+esc(e.geo_sep)+'°</span>'+
       '<b>地方日/日差</b><span>'+esc(e.day)+' / '+esc(e.day_delta)+' 天</span></div>'
     )) : '<div class="muted">'+(isEph ? '该条未匹配到'+(isLun?'月食':'日食')+'目录中的对应天象。'+(devN !== null ? '偏差 '+esc(dev)+' = 干支+月相所定候选日到同类最近一次'+(isLun?'月食':'日食')+'的距离（非观测差）。' : '') : '非星历类天象，无星历可比对（按历日指纹与纪年评定）。')+'</div>';
-    return '<tr class="detail"><td colspan="23"><div class="dbox">'+
+    return '<tr class="detail"><td colspan="22"><div class="dbox">'+
       '<div class="quote">'+(q?highlight(r.text,q):esc(r.text))+'</div>'+
       '<div><h4>出处与页码</h4><div class="kv">'+
         '<b>史书·卷</b><span>'+esc(r.book_full||r.book)+' · 卷'+esc(r.juan)+' · '+esc(r.kind||'')+'</span>'+
@@ -590,19 +581,20 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
         '<b>干支日期</b><span>'+esc((r.gz_year||'—')+'年 '+(r.gz_month||'—')+'月 '+(r.gz_day||'—')+'日')+'</span>'+
         '<b>自述年</b><span>'+esc(fmtYear(r.year))+'（天文纪年 '+esc(r.year)+'）</span>'+
         '<b>定位年/偏移</b><span>'+(r.astro_year===null||r.astro_year===undefined?'—':esc(fmtYear(r.astro_year))+'（年偏移 '+(r.drift>0?'+':'')+r.drift+' 年）')+'</span>'+
-        '<b>完美匹配</b><span>'+(r.perfect==='是'?'<span style="color:#3fb950;font-weight:600">是</span>':(r.perfect==='否'?'否':'—'))+' · 偏差 '+esc(dev)+'</span>'+
+        '<b>天象偏差值</b><span>'+esc(dev)+'</span>'+
+        '<b>地点</b><span>'+(r.place?esc(r.place)+'（可见：'+esc(r.vis_cities||'—')+'）':'—')+'</span>'+
         '<b>观测都城</b><span>'+esc(r.cap||'—')+'</span>'+
       '</div></div>'+
       '<div><h4>天象与历日</h4><div class="kv">'+
         '<b>类型/断言</b><span>'+esc(r.obs_type||'—')+' · '+esc(r.phenomenon||'—')+'</span>'+
         '<b>月/月相</b><span>'+esc(months||'—')+' · 记「'+esc(r.phase_text||'—')+'」/ 推「'+esc(r.phase_calc||'—')+'」</span>'+
-        '<b>月相匹配</b><span>'+(r.phase_match=== '是'?'<span style="color:#3fb950;font-weight:600">是</span>':(r.phase_match==='否'?'<span style="color:#e3b341">否</span>':'—'))+' · 偏差 '+esc(pd===null||pd===undefined?'—':((pd>0?'+':'')+pd+' 天'))+'</span>'+
+        '<b>月相偏差值</b><span>'+esc(pd===null||pd===undefined?'—':((pd>0?'+':'')+pd+' 天'))+'</span>'+
         '<b>干支日</b><span>'+esc(r.gz_day||r.gz_name||'—')+'</span>'+
         '<b>候选日</b><span>'+esc(r.julian||'—')+'（JDN '+esc(r.jdn===null||r.jdn===undefined?'—':r.jdn)+'）</span>'+
         '<b>日序/距朔</b><span>月内第 '+esc(r.dom===null||r.dom===undefined?'—':r.dom)+' 日 · 距下朔 '+esc(r.to_next===null||r.to_next===undefined?'—':r.to_next)+' 天</span>'+
         '<b>月相自洽</b><span>'+(r.phase_ok===null||r.phase_ok===undefined?'—':(r.phase_ok?'是':'否'))+'</span>'+
         '<b>月序(中气)</b><span>'+(r.month_label===null||r.month_label===undefined?'—':monthCn(r.month_label))+' · '+(r.month_ok===null||r.month_ok===undefined?'无法判定':(r.month_ok?'相符':'不符'))+'</span>'+
-        '<b>状态</b><span>'+statusHtml(r.status)+'</span>'+
+        '<b>状态</b><span>'+statusHtml(r.status)+' <span class="muted">（'+esc(DETAIL_CN[r.detail]||r.detail||'—')+'）</span></span>'+
       '</div></div>'+
       '<div><h4>'+(r.obs_type==='月食'?'月食匹配':(r.obs_type==='日食'?'日食匹配':'星历比对'))+'</h4>'+ehtml+'</div>'+
       '<div><h4>互证</h4><div class="kv">'+
@@ -672,8 +664,8 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
     });
   });
   document.getElementById('reset').onclick = function(){
-    state.q=''; state.book=''; state.type=''; state.dyn=''; state.status=''; state.cap=''; state.sort='perfect'; state.hsort=null; state.open=null;
-    ['q','fBook','fType','fDyn','fStatus','fCap','sort'].forEach(function(id){ document.getElementById(id).value = (id==='sort'?'perfect':''); });
+    state.q=''; state.book=''; state.type=''; state.dyn=''; state.status=''; state.cap=''; state.sort='paired'; state.hsort=null; state.open=null;
+    ['q','fBook','fType','fDyn','fStatus','fCap','sort'].forEach(function(id){ document.getElementById(id).value = (id==='sort'?'paired':''); });
     applyFilter();
   };
   // 表头排序：每一列均可点击，双三角指示升/降序
@@ -683,7 +675,7 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
     if (!th.querySelector('.sortico')) th.insertAdjacentHTML('beforeend', '<span class="sortico"><i class="up"></i><i class="down"></i></span>');
     th.addEventListener('click', function(){
       if (state.hsort && state.hsort.k === k) state.hsort.dir = (state.hsort.dir === 'asc' ? 'desc' : 'asc');
-      else state.hsort = {k: k, dir: (k === 'corr' || k === 'perfect' || k === 'phase_match') ? 'desc' : 'asc'};
+      else state.hsort = {k: k, dir: (k === 'corr') ? 'desc' : 'asc'};
       applyFilter();
     });
   });
@@ -734,53 +726,55 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
     });
   }
   function buildMiniTables(){
-    function pfStat(rs){
-      var pf = rs.filter(function(r){ return r.perfect === '是'; }).length;
-      var pfa = rs.filter(function(r){ return r.perfect === '是' || r.perfect === '否'; }).length;
-      var devs = rs.filter(function(r){ return r.dev_days !== null && r.dev_days !== undefined && r.status !== 'no_match'; }).map(function(r){ return r.dev_days; });
+    function devStat(rs){
+      var paired = rs.filter(function(r){ return r.status === '已配对'; }).length;
+      var zero = rs.filter(function(r){ return r.dev_days === 0; }).length;
+      var devs = rs.filter(function(r){ return r.status === '已配对' && r.dev_days !== null && r.dev_days !== undefined; }).map(function(r){ return r.dev_days; });
       var mad = devs.length ? devs.reduce(function(s, v){ return s + Math.abs(v); }, 0) / devs.length : null;
-      var pmy = rs.filter(function(r){ return r.phase_match === '是'; }).length;
-      var pmaa = rs.filter(function(r){ return r.phase_match === '是' || r.phase_match === '否'; }).length;
-      return {pf: pf, pfr: pfa ? Math.round(100 * pf / pfa) : 0, mdev: mad, ppr: pmaa ? Math.round(100 * pmy / pmaa) : null};
+      var pdAll = rs.filter(function(r){ return r.phase_dev !== null && r.phase_dev !== undefined; });
+      var pdZero = pdAll.filter(function(r){ return r.phase_dev === 0; }).length;
+      var pmad = pdAll.length ? pdAll.reduce(function(s, r){ return s + Math.abs(r.phase_dev); }, 0) / pdAll.length : null;
+      return {paired: paired, zero: zero, zr: paired ? Math.round(100 * zero / paired) : 0, mdev: mad,
+              ppr: pdAll.length ? Math.round(100 * pdZero / pdAll.length) : null, pmdev: pmad};
     }
     var books = BOOK_ORDER.filter(function(b){ return DATA.some(function(r){ return r.book === b; }); });
     var bookRows = books.map(function(b, i){
       var rs = DATA.filter(function(r){ return r.book === b; });
       var n = rs.length;
-      var hit = rs.filter(function(r){ return ['local','same_day_invisible','adjacent_visible','adjacent'].indexOf(r.status) >= 0; }).length;
-      var loc = rs.filter(function(r){ return r.status === 'local'; }).length;
-      var rep = rs.filter(function(r){ return r.status === 'repaired'; }).length;
-      var nm = rs.filter(function(r){ return r.status === 'no_match'; }).length;
-      var un = rs.filter(function(r){ return r.status === 'undated'; }).length;
+      var rep = rs.filter(function(r){ return r.detail === 'repaired'; }).length;
+      var nm = rs.filter(function(r){ return r.detail === 'no_match'; }).length;
+      var un = rs.filter(function(r){ return r.detail === 'undated'; }).length;
+      var loc = rs.filter(function(r){ return r.place === '都城可见'; }).length;
       var co = rs.filter(function(r){ return (r.corr || 0) >= 1; }).length;
-      var p = pfStat(rs);
-      return {ord: i, book: b, n: n, hit: hit, loc: loc, rep: rep, nm: nm, un: un,
-              pf: p.pf, pfr: p.pfr, ppr: p.ppr, mdev: p.mdev,
+      var p = devStat(rs);
+      return {ord: i, book: b, n: n, paired: p.paired, zero: p.zero, zr: p.zr, mdev: p.mdev,
+              ppr: p.ppr, pmdev: p.pmdev, loc: loc, rep: rep, nm: nm, un: un,
               cor: n ? Math.round(100 * co / n) : 0};
     });
     MINI.book.cols = [
       {k: 'book', label: '史书', html: function(r){ return esc(r.book); }},
       {k: 'n', label: '记录', num: true, html: function(r){ return r.n; }},
-      {k: 'hit', label: '天象命中', num: true, html: function(r){ return r.hit; }},
+      {k: 'paired', label: '已配对', num: true, html: function(r){ return r.paired; }},
+      {k: 'zero', label: '天象偏差0', num: true, html: function(r){ return r.zero; }},
+      {k: 'zr', label: '偏差0率', num: true, html: function(r){ return r.zr + '%'; }},
+      {k: 'mdev', label: '平均|天象偏差|(天)', num: true, html: function(r){ return r.mdev === null ? '—' : r.mdev.toFixed(2); }},
+      {k: 'ppr', label: '月相偏差0率', num: true, html: function(r){ return r.ppr === null ? '—' : r.ppr + '%'; }},
+      {k: 'pmdev', label: '平均|月相偏差|(天)', num: true, html: function(r){ return r.pmdev === null ? '—' : r.pmdev.toFixed(2); }},
       {k: 'loc', label: '都城可见', num: true, html: function(r){ return r.loc; }},
-      {k: 'pf', label: '完美匹配', num: true, html: function(r){ return r.pf; }},
-      {k: 'pfr', label: '完美率', num: true, html: function(r){ return r.pfr + '%'; }},
-      {k: 'ppr', label: '月相匹配率', num: true, html: function(r){ return r.ppr === null ? '—' : r.ppr + '%'; }},
-      {k: 'mdev', label: '平均|偏差|(天)', num: true, html: function(r){ return r.mdev === null ? '—' : r.mdev.toFixed(2); }},
       {k: 'rep', label: '反推校正', num: true, html: function(r){ return r.rep; }},
       {k: 'nm', label: '无匹配', num: true, html: function(r){ return r.nm; }},
       {k: 'un', label: '无法定年', num: true, html: function(r){ return r.un; }},
       {k: 'cor', label: '互证率', num: true, html: function(r){ return r.cor + '%'; }}
     ];
     var allRs = DATA;
-    var pAll = pfStat(allRs);
+    var pAll = devStat(allRs);
     var tot = {ord: -1, book: '合计', n: allRs.length,
-               hit: allRs.filter(function(r){ return ['local','same_day_invisible','adjacent_visible','adjacent'].indexOf(r.status) >= 0; }).length,
-               loc: allRs.filter(function(r){ return r.status === 'local'; }).length,
-               rep: allRs.filter(function(r){ return r.status === 'repaired'; }).length,
-               nm: allRs.filter(function(r){ return r.status === 'no_match'; }).length,
-               un: allRs.filter(function(r){ return r.status === 'undated'; }).length,
-               pf: pAll.pf, pfr: pAll.pfr, ppr: pAll.ppr, mdev: pAll.mdev,
+               paired: pAll.paired, zero: pAll.zero, zr: pAll.zr, mdev: pAll.mdev,
+               ppr: pAll.ppr, pmdev: pAll.pmdev,
+               loc: allRs.filter(function(r){ return r.place === '都城可见'; }).length,
+               rep: allRs.filter(function(r){ return r.detail === 'repaired'; }).length,
+               nm: allRs.filter(function(r){ return r.detail === 'no_match'; }).length,
+               un: allRs.filter(function(r){ return r.detail === 'undated'; }).length,
                cor: allRs.length ? Math.round(100 * allRs.filter(function(r){ return (r.corr || 0) >= 1; }).length / allRs.length) : 0};
     MINI.book.rows = bookRows;
     MINI.book.total = tot;
@@ -793,20 +787,21 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
     var dynRows = dyns.map(function(d, i){
       var rs = DATA.filter(function(r){ return r.dyn_label === d; });
       var n = rs.length;
-      var hit = rs.filter(function(r){ return ['local','same_day_invisible','adjacent_visible','adjacent'].indexOf(r.status) >= 0; }).length;
       var co = rs.filter(function(r){ return (r.corr || 0) >= 1; }).length;
-      var p = pfStat(rs);
-      return {ord: i, dyn: d, n: n, hit: hit, pf: p.pf, pfr: p.pfr, ppr: p.ppr, mdev: p.mdev,
+      var p = devStat(rs);
+      return {ord: i, dyn: d, n: n, paired: p.paired, zero: p.zero, zr: p.zr, mdev: p.mdev,
+              ppr: p.ppr, pmdev: p.pmdev,
               cor: n ? Math.round(100 * co / n) : 0};
     });
     MINI.dyn.cols = [
       {k: 'dyn', label: '朝代', html: function(r){ return esc(r.dyn); }},
       {k: 'n', label: '记录', num: true, html: function(r){ return r.n; }},
-      {k: 'hit', label: '天象命中', num: true, html: function(r){ return r.hit; }},
-      {k: 'pf', label: '完美匹配', num: true, html: function(r){ return r.pf; }},
-      {k: 'pfr', label: '完美率', num: true, html: function(r){ return r.pfr + '%'; }},
-      {k: 'ppr', label: '月相匹配率', num: true, html: function(r){ return r.ppr === null ? '—' : r.ppr + '%'; }},
-      {k: 'mdev', label: '平均|偏差|(天)', num: true, html: function(r){ return r.mdev === null ? '—' : r.mdev.toFixed(2); }},
+      {k: 'paired', label: '已配对', num: true, html: function(r){ return r.paired; }},
+      {k: 'zero', label: '天象偏差0', num: true, html: function(r){ return r.zero; }},
+      {k: 'zr', label: '偏差0率', num: true, html: function(r){ return r.zr + '%'; }},
+      {k: 'mdev', label: '平均|天象偏差|(天)', num: true, html: function(r){ return r.mdev === null ? '—' : r.mdev.toFixed(2); }},
+      {k: 'ppr', label: '月相偏差0率', num: true, html: function(r){ return r.ppr === null ? '—' : r.ppr + '%'; }},
+      {k: 'pmdev', label: '平均|月相偏差|(天)', num: true, html: function(r){ return r.pmdev === null ? '—' : r.pmdev.toFixed(2); }},
       {k: 'cor', label: '互证率', num: true, html: function(r){ return r.cor + '%'; }}
     ];
     MINI.dyn.rows = dynRows;
@@ -814,20 +809,34 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
     drawMini('dyn');
   }
 
-  function renderStats(){
-    var pfC = {'是':0, '否':0, '—':0}, pmC = {'是':0, '否':0, '—':0};
-    DATA.forEach(function(r){
-      var k1 = (r.perfect === '是' || r.perfect === '否') ? r.perfect : '—';
-      pfC[k1]++;
-      var k2 = (r.phase_match === '是' || r.phase_match === '否') ? r.phase_match : '—';
-      pmC[k2]++;
+  function devBins(rows, field, bins){
+    var out = {}; bins.forEach(function(b){ out[b[2]] = 0; });
+    rows.forEach(function(r){
+      var v = r[field];
+      if (v === null || v === undefined) { out['无'] = (out['无']||0) + 1; return; }
+      var a = Math.abs(v);
+      for (var i = 0; i < bins.length; i++) {
+        if (a >= bins[i][0] && a <= bins[i][1]) { out[bins[i][2]]++; return; }
+      }
+      out['其他'] = (out['其他']||0) + 1;
     });
-    var mCol = {'是':'#3fb950', '否':'#d29922', '—':'#6b7683'};
+    return out;
+  }
+  function renderStats(){
+    var devC = devBins(DATA, 'dev_days', [[0,0,'0（完全匹配）'],[1,1,'±1'],[2,10,'±2~±10'],[11,30,'±11~±30'],[31,60,'±31~±60'],[61,90,'±61~±90'],[91,100000,'±91以上']]);
+    var pdC = devBins(DATA, 'phase_dev', [[0,0,'0（完全匹配）'],[1,1,'±1'],[2,5,'±2~±5'],[6,15,'±6~±15'],[16,100000,'±16以上']]);
+    var devOrder = ['0（完全匹配）','±1','±2~±10','±11~±30','±31~±60','±61~±90','±91以上','无','其他'];
+    var pdOrder = ['0（完全匹配）','±1','±2~±5','±6~±15','±16以上','无','其他'];
+    function devCol(k){ return k.indexOf('0（') === 0 ? '#3fb950' : (k === '无' || k === '其他' ? '#6b7683' : '#e3b341'); }
     document.getElementById('stMatch').innerHTML =
-      '<div class="muted" style="margin-bottom:4px">完美匹配（日食/月食；— = 不适用或无匹配）</div>' + barsHtml(pfC, ['是','否','—'], function(k){ return mCol[k]; }) +
-      '<div class="muted" style="margin:12px 0 4px">月相匹配（有月相记载的记录；— = 未记或无定位）</div>' + barsHtml(pmC, ['是','否','—'], function(k){ return mCol[k]; });
+      '<div class="muted" style="margin-bottom:4px">天象偏差值（天；已配对为食日与记载干支日的差，未配对为候选日到最近同类食日的距离；0 = 完全匹配）</div>' + barsHtml(devC, devOrder, devCol) +
+      '<div class="muted" style="margin:12px 0 4px">月相偏差值（天；记载定位日 − 月相推算日，0 = 完全匹配；无 = 未记月相或无定位）</div>' + barsHtml(pdC, pdOrder, devCol);
     var stC = countBy(DATA, function(r){ return r.status; });
-    document.getElementById('stStatus').innerHTML = barsHtml(stC, Object.keys(STATUS_CN), function(){ return '#58a6ff'; });
+    var detC = countBy(DATA, function(r){ return DETAIL_CN[r.detail] || r.detail; });
+    document.getElementById('stStatus').innerHTML =
+      '<div class="muted" style="margin-bottom:4px">状态（是否与实际推算天象配对）</div>' + barsHtml(stC, ['已配对','未配对'], function(k){ return k === '已配对' ? '#3fb950' : '#8b98a8'; }) +
+      '<div class="muted" style="margin:12px 0 4px">明细（detail · 旧状态细分）</div>' + barsHtml(detC, null, function(){ return '#58a6ff'; }) +
+      '<div class="muted" style="margin:12px 0 4px">地点（已配对日/月食按可见城市判定）</div>' + barsHtml(countBy(DATA.filter(function(r){ return r.place; }), function(r){ return r.place; }), PLACE_ORDER, function(){ return '#d2a8ff'; });
 
     buildMiniTables();
 
@@ -842,9 +851,9 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
   // ---------------- 图表：按朝代堆叠柱 / 时间段折线 ----------------
   var ST_TYPE = '全部';
   function statsRows(){ return ST_TYPE === '全部' ? DATA : DATA.filter(function(r){ return r.obs_type === ST_TYPE; }); }
-  var LV_ORDER = ['是','否','—'];
-  var LV_COL = {'是':'#3fb950','否':'#d29922','—':'#6b7683'};
-  var LV_DESC = {'是':'完美匹配 · 是','否':'完美匹配 · 否','—':'不适用（无星历比对或无匹配）'};
+  var LV_ORDER = ['已配对','未配对'];
+  var LV_COL = {'已配对':'#3fb950','未配对':'#6b7683'};
+  var LV_DESC = {'已配对':'已配对（与推算天象配对）','未配对':'未配对'};
   var BUCKET = 25;
   var tipEl = null;
 
@@ -875,8 +884,8 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
     Object.keys(present).forEach(function(d){ if (dyns.indexOf(d) < 0) dyns.push(d); });
     var rows = dyns.map(function(d){
       var rs = RD.filter(function(r){ return r.dyn_label === d; });
-      var c = {'是':0,'否':0,'—':0};
-      rs.forEach(function(r){ var k = (r.perfect === '是' || r.perfect === '否') ? r.perfect : '—'; c[k]++; });
+      var c = {'已配对':0,'未配对':0};
+      rs.forEach(function(r){ c[r.status] = (c[r.status]||0) + 1; });
       return {dyn:d, n:rs.length, c:c};
     });
     var W = chartWidth(box), H = 350;
@@ -900,7 +909,7 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
         var h = ph * v / ymax;
         var y = m.t + ph - ph * (acc + v) / ymax;
         acc += v;
-        s.push('<rect class="seg" x="' + (xc - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0.8, h).toFixed(1) + '" fill="' + LV_COL[lv] + '"><title>' + esc(r.dyn) + ' · 完美匹配 ' + lv + ' · ' + v + ' 条（共 ' + r.n + ' 条）</title></rect>');
+        s.push('<rect class="seg" x="' + (xc - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0.8, h).toFixed(1) + '" fill="' + LV_COL[lv] + '"><title>' + esc(r.dyn) + ' · ' + lv + ' · ' + v + ' 条（共 ' + r.n + ' 条）</title></rect>');
       });
       if (r.n) s.push('<text x="' + xc.toFixed(1) + '" y="' + (m.t + ph - ph * r.n / ymax - 5).toFixed(1) + '" text-anchor="middle" fill="#c9d4df" font-size="11">' + r.n + '</text>');
       s.push('<text x="' + xc.toFixed(1) + '" y="' + (m.t + ph + 12) + '" fill="#9fb3c8" font-size="11" text-anchor="end" transform="rotate(-40 ' + xc.toFixed(1) + ' ' + (m.t + ph + 12) + ')">' + esc(r.dyn) + '</text>');
@@ -908,7 +917,7 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
     box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '">' + s.join('') + '</svg>';
     document.getElementById('dynLegend').innerHTML =
       LV_ORDER.map(function(lv){ return '<span><i style="background:' + LV_COL[lv] + '"></i>' + LV_DESC[lv] + '</span>'; }).join('') +
-      '<span class="muted">鼠标悬停柱段查看该朝代完美匹配构成</span>';
+      '<span class="muted">鼠标悬停柱段查看该朝代配对构成</span>';
   }
 
   function renderTimeChart(){

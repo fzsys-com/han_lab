@@ -55,6 +55,9 @@ CITIES = {
     '上京': (43.97, 119.40),
     '会宁': (45.50, 126.90),
     '罗马': (41.90, 12.50),
+    '马德里': (40.42, -3.70),
+    '华盛顿': (38.91, -77.04),
+    '贝尔格莱德': (44.79, 20.45),
     '曲阜': (35.60, 116.99),
 }
 CITY_KEYS = list(CITIES.keys())
@@ -317,4 +320,5 @@ def classify_juan(fname, book_key=None):
 
 CITY_CODE = {'曲阜': 'qufu', '长安': 'changan', '洛阳': 'luoyang', '开封': 'kaifeng', '南京': 'nanjing',
              '杭州': 'hangzhou', '北京': 'beijing', '成都': 'chengdu', '大同': 'datong',
-             '邺城': 'yecheng', '上京': 'shangjing', '会宁': 'huining', '罗马': 'rome'}
+             '邺城': 'yecheng', '上京': 'shangjing', '会宁': 'huining', '罗马': 'rome',
+             '马德里': 'madrid', '华盛顿': 'washington', '贝尔格莱德': 'belgrade'}

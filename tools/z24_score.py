@@ -33,6 +33,32 @@ CAT_L = []
 BYDAY_L = collections.defaultdict(list)
 EPHEM_TYPES = ('日食', '月食')
 
+# 北方边境都城（仅此三城可见时判为「边境报告」）
+BORDER_CITIES = {'大同', '上京', '会宁'}
+# 标志性外国城市：保留在目录与 vis_cities 中，供未来时空偏置分析；不参与地点 place 判定
+FOREIGN_CITIES = {'罗马', '马德里', '华盛顿', '贝尔格莱德'}
+
+
+def place_of(row, cap):
+    """由食目录行在各城的可见性判定地点类别，返回 (place, vis_cities 列表)。
+
+    都城可见：都城可见（不论他城）；边境报告：都城不可见、可见城全部为边境城；
+    多地可见：都城不可见、≥2 他城可见；某城报告：都城不可见、仅 1 他城可见；
+    都城不可见：无城可见。注：目录 vis 为“任何遮掩”（deficit>0），故多城同见常见。
+    """
+    vis = [cn for cn, code in z24.CITY_CODE.items() if row[code].get('vis')]
+    # place 按中国城市判定；外国标志城市保留在 vis_cities 供未来时空偏置分析
+    cn_vis = [c for c in vis if c not in FOREIGN_CITIES]
+    if cap in cn_vis:
+        return '都城可见', vis
+    if cn_vis and all(c in BORDER_CITIES for c in cn_vis):
+        return '边境报告', vis
+    if len(cn_vis) >= 2:
+        return '多地可见', vis
+    if cn_vis:
+        return '某城报告', vis
+    return '都城不可见', vis
+
 
 def load_catalog():
     if CATALOG:
@@ -612,7 +638,7 @@ def dedupe_records(out):
         groups[k].append(r)
 
     def prio(r):
-        return (STATUS_PRIO.get(r.get('status'), 3), BOOK_RANK.get(r.get('book'), 99),
+        return (STATUS_PRIO.get(r.get('detail', r.get('status')), 3), BOOK_RANK.get(r.get('book'), 99),
                 KIND_RANK.get(r.get('kind'), 5), r.get('juan') or 0, r.get('pos') or 0)
 
     keep = []
@@ -752,7 +778,17 @@ def main():
         r['ecl_kind'], r['ecl_umag'], r['ecl_pmag'] = ee.get('kind'), ee.get('umag'), ee.get('pmag')
         r['corr_books'] = '、'.join(r.get('corr_books') or [])
 
-        # ---- 拆分指标：类型/断言、公元年月日、干支年月日、月相（记载/推算/匹配/偏差）、完美匹配、偏差天数 ----
+        # ---- 状态归一：已配对 / 未配对（旧细分状态保留为 detail）；地点 place 仅食类已配对有值 ----
+        r['detail'] = r.get('status')
+        if mode == 'ecl' and loc is not None:
+            r['status'] = '已配对'
+            r['place'], vis = place_of(loc['match']['row'], r.get('cap'))
+            r['vis_cities'] = '、'.join(vis)
+        else:
+            r['status'] = '未配对'
+            r['place'] = None
+            r['vis_cities'] = ''
+        # ---- 拆分指标：类型/断言、公元年月日、干支年月日、月相（记载/推算）、天象偏差与月相偏差 ----
         r.setdefault('obs_type', '日食')
         r.setdefault('phenomenon', '')
         r['gz_day'] = r.get('gz_name')
@@ -772,11 +808,9 @@ def main():
                 ee = r.get('ecl') or {}
                 r['dev_days'] = ee.get('day_delta')
                 if r.get('_gap') is not None:
-                    r['dev_days'] = r.pop('_gap')      # 无匹配：最近一次天食与候选日之差（可远超 ±1 天）
-                r['perfect'] = '是' if (r.get('drift') == 0 and r.get('phase_ok') and r['dev_days'] == 0) else '否'
+                    r['dev_days'] = r.pop('_gap')      # 未配对：最近一次天食与候选日之差（可远超 ±1 天）
             else:
                 r['dev_days'] = None
-                r['perfect'] = None
         else:
             r['ad_year'] = r.get('year')
             r['ad_month'] = None
@@ -784,21 +818,20 @@ def main():
             r['gz_month'] = None
             r['phase_calc'] = None
             r['dev_days'] = None
-            r['perfect'] = '否' if r['obs_type'] in EPHEM_TYPES else None
-        # 月相匹配（是/否）与偏差（天）
+        # 月相偏差（天）：有符号，0 = 完全吻合
         pd = phase_dev_of(r, code)
         r['phase_dev'] = pd
-        r['phase_match'] = ('是' if pd == 0 else '否') if pd is not None else None
         # 干支年与公元年（定位年；未定位则用自述年）保持一致
         _base = r.get('ad_year') if r.get('ad_year') is not None else r.get('year')
         r['gz_year'] = ganzhi_year(_base) if _base is not None else None
         r['gz_year_idx'] = (int(_base) - 4) % 60 if _base is not None else None
-        # 上古记录：无绝对纪年，不做星历完美匹配判定
+        # 上古记录：无绝对纪年，不做星历配对判定
         if r.get('ancient'):
-            r['status'] = 'ancient'
-            r['perfect'] = None
+            r['detail'] = 'ancient'
+            r['status'] = '未配对'
+            r['place'] = None
+            r['vis_cities'] = ''
             r['dev_days'] = None
-            r['phase_match'] = None
             r['phase_dev'] = None
             if r.get('era') and not r.get('emperor'):
                 r['emperor'] = r['era']
@@ -816,10 +849,10 @@ def main():
     cols = ['id', 'obs_type', 'phenomenon', 'book', 'book_full', 'juan', 'juan_title', 'kind', 'page', 'pb', 'pb_off',
             'dyn_label', 'era', 'era_year', 'era_cn', 'emperor',
             'ad_year', 'ad_month', 'ad_day', 'gz_year', 'gz_month', 'gz_day', 'phase_text', 'phase_calc',
-            'phase_match', 'phase_dev', 'perfect', 'dev_days',
+            'phase_dev', 'dev_days', 'place', 'vis_cities',
             'month', 'leap', 'gz_name', 'phase', 'julian', 'jdn', 'cap', 'year', 'astro_year', 'drift',
             'dom', 'to_next', 'month_label', 'phase_ok', 'month_ok', 'era_explicit',
-            'corr', 'corr_books', 'status',
+            'corr', 'corr_books', 'status', 'detail',
             'ecl_julian', 'ecl_vis', 'ecl_df', 'ecl_alt', 'ecl_geo_sep', 'ecl_day_delta',
             'ecl_kind', 'ecl_umag', 'ecl_pmag', 'text']
     with open(OUTC, 'w', newline='', encoding='utf-8-sig') as f:
@@ -833,12 +866,12 @@ def main():
     for t in ('日食', '月食', '彗星', '客星', '流星', '五星'):
         sub = [r for r in out if r.get('obs_type') == t]
         if sub:
-            print('  %-3s n=%4d status=%s perfect=%s' % (
+            print('  %-3s n=%4d status=%s detail=%s' % (
                 t, len(sub), dict(collections.Counter(r['status'] for r in sub)),
-                dict(collections.Counter(r.get('perfect') for r in sub))))
+                dict(collections.Counter(r.get('detail') for r in sub))))
     print('status:', collections.Counter(r['status'] for r in out))
-    print('perfect:', collections.Counter(r.get('perfect') for r in out))
-    print('phase_match:', collections.Counter(r.get('phase_match') for r in out))
+    print('place:', collections.Counter(r.get('place') for r in out))
+    print('detail:', collections.Counter(r.get('detail') for r in out))
     print('phase_dev:', collections.Counter(r.get('phase_dev') for r in out).most_common(8))
     print('dev_days:', collections.Counter(r.get('dev_days') for r in out).most_common(8))
     print('phenomenon top:', collections.Counter(r.get('phenomenon') for r in out).most_common(12))
@@ -848,9 +881,9 @@ def main():
         rs = [r for r in out if r['book'] == b['key']]
         if not rs:
             continue
-        hit = sum(1 for r in rs if r['status'] in ('local', 'same_day_invisible', 'adjacent_visible', 'adjacent'))
-        ok = sum(1 for r in rs if r.get('perfect') == '是')
-        print('%-6s n=%4d 天象命中=%3d 完美匹配=%3d' % (b['key'], len(rs), hit, ok))
+        hit = sum(1 for r in rs if r['status'] == '已配对')
+        ok = sum(1 for r in rs if r.get('dev_days') == 0)
+        print('%-6s n=%4d 已配对=%3d 天象偏差0=%3d' % (b['key'], len(rs), hit, ok))
 
 
 if __name__ == '__main__':
