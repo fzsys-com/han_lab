@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 编辑器 / 系统残留
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 本地调试产物
+_check.js
+
+# 外部原始数据源（本地保留，不进 git）:
+# - data/sources/kanripo/   Kanripo 四库全书本全文（上游仓库，需重新拉取）
+# - data/sources/wikisource/ 维基文库 multistream 转储缓存（pages_raw.json 等，
+#                             可用 tools/ws_fetch.py + tools/ws_build.py 按需抓取）
+# - data/sources/era_src/   vendored 上游年号表仓库（cn-era / ChronoChina）
+# 流水线产物 data/output/、data/catalog_*.csv、data/eras.json 已提交，可直接启动 WebUI。
+data/sources/

@@ -1,0 +1,3642 @@
+[
+{
+"name": "建元",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -139,
+"end": -134
+},
+{
+"name": "元光",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -133,
+"end": -128
+},
+{
+"name": "元朔",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -127,
+"end": -122
+},
+{
+"name": "元狩",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -121,
+"end": -116
+},
+{
+"name": "元鼎",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -115,
+"end": -110
+},
+{
+"name": "元封",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -109,
+"end": -104
+},
+{
+"name": "太初",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -103,
+"end": -100
+},
+{
+"name": "天漢",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -99,
+"end": -96
+},
+{
+"name": "太始",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -95,
+"end": -92
+},
+{
+"name": "征和",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -91,
+"end": -88
+},
+{
+"name": "後元",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -87,
+"end": -86
+},
+{
+"name": "始元",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -85,
+"end": -79
+},
+{
+"name": "元鳳",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -79,
+"end": -74
+},
+{
+"name": "元平",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -73,
+"end": -73
+},
+{
+"name": "本始",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -72,
+"end": -69
+},
+{
+"name": "地節",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -68,
+"end": -65
+},
+{
+"name": "元康",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -64,
+"end": -60
+},
+{
+"name": "神爵",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -59,
+"end": -56
+},
+{
+"name": "五鳳",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -55,
+"end": -53
+},
+{
+"name": "甘露",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -52,
+"end": -49
+},
+{
+"name": "黃龍",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -48,
+"end": -48
+},
+{
+"name": "初元",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -47,
+"end": -43
+},
+{
+"name": "永光",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -42,
+"end": -38
+},
+{
+"name": "建昭",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -37,
+"end": -33
+},
+{
+"name": "竟寧",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -32,
+"end": -32
+},
+{
+"name": "建始",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -31,
+"end": -27
+},
+{
+"name": "河平",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -27,
+"end": -24
+},
+{
+"name": "陽朔",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -23,
+"end": -20
+},
+{
+"name": "鴻嘉",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -19,
+"end": -16
+},
+{
+"name": "永始",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -15,
+"end": -12
+},
+{
+"name": "元延",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -11,
+"end": -8
+},
+{
+"name": "綏和",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -7,
+"end": -6
+},
+{
+"name": "建平",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -5,
+"end": -2
+},
+{
+"name": "元壽",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -1,
+"end": 0
+},
+{
+"name": "元始",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": 1,
+"end": 5
+},
+{
+"name": "居攝",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": 6,
+"end": 8
+},
+{
+"name": "初始",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": 8,
+"end": 8
+},
+{
+"name": "始建國",
+"dyn": "新",
+"dynd": "XIN",
+"start": 9,
+"end": 13
+},
+{
+"name": "天鳳",
+"dyn": "新",
+"dynd": "XIN",
+"start": 14,
+"end": 19
+},
+{
+"name": "地皇",
+"dyn": "新",
+"dynd": "XIN",
+"start": 20,
+"end": 23
+},
+{
+"name": "建武",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 25,
+"end": 56
+},
+{
+"name": "建武中元",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 56,
+"end": 57
+},
+{
+"name": "永平",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 58,
+"end": 75
+},
+{
+"name": "建初",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 76,
+"end": 84
+},
+{
+"name": "元和",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 84,
+"end": 87
+},
+{
+"name": "章和",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 87,
+"end": 88
+},
+{
+"name": "永元",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 89,
+"end": 105
+},
+{
+"name": "元興",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 105,
+"end": 105
+},
+{
+"name": "延平",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 106,
+"end": 106
+},
+{
+"name": "永初",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 107,
+"end": 113
+},
+{
+"name": "元初",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 114,
+"end": 120
+},
+{
+"name": "永寧",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 120,
+"end": 121
+},
+{
+"name": "建光",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 121,
+"end": 122
+},
+{
+"name": "延光",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 122,
+"end": 125
+},
+{
+"name": "永建",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 126,
+"end": 132
+},
+{
+"name": "陽嘉",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 132,
+"end": 135
+},
+{
+"name": "永和",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 136,
+"end": 141
+},
+{
+"name": "漢安",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 142,
+"end": 144
+},
+{
+"name": "建康",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 144,
+"end": 144
+},
+{
+"name": "永嘉",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 145,
+"end": 145
+},
+{
+"name": "本初",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 146,
+"end": 146
+},
+{
+"name": "建和",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 147,
+"end": 149
+},
+{
+"name": "和平",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 150,
+"end": 150
+},
+{
+"name": "元嘉",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 151,
+"end": 153
+},
+{
+"name": "永興",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 153,
+"end": 154
+},
+{
+"name": "永壽",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 155,
+"end": 158
+},
+{
+"name": "延熹",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 158,
+"end": 167
+},
+{
+"name": "永康",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 167,
+"end": 167
+},
+{
+"name": "建寧",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 168,
+"end": 172
+},
+{
+"name": "熹平",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 172,
+"end": 178
+},
+{
+"name": "光和",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 178,
+"end": 184
+},
+{
+"name": "中平",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 184,
+"end": 189
+},
+{
+"name": "光熹",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 189,
+"end": 189
+},
+{
+"name": "昭寧",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 189,
+"end": 189
+},
+{
+"name": "永漢",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 189,
+"end": 189
+},
+{
+"name": "初平",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 190,
+"end": 193
+},
+{
+"name": "興平",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 194,
+"end": 195
+},
+{
+"name": "建安",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 196,
+"end": 220
+},
+{
+"name": "延康",
+"dyn": "东汉",
+"dynd": "DONG_HAN",
+"start": 220,
+"end": 220
+},
+{
+"name": "黃初",
+"dyn": "曹魏",
+"dynd": "SAN_GUO_WEI",
+"start": 220,
+"end": 226
+},
+{
+"name": "太和",
+"dyn": "曹魏",
+"dynd": "SAN_GUO_WEI",
+"start": 227,
+"end": 233
+},
+{
+"name": "青龍",
+"dyn": "曹魏",
+"dynd": "SAN_GUO_WEI",
+"start": 233,
+"end": 237
+},
+{
+"name": "景初",
+"dyn": "曹魏",
+"dynd": "SAN_GUO_WEI",
+"start": 237,
+"end": 239
+},
+{
+"name": "正始",
+"dyn": "曹魏",
+"dynd": "SAN_GUO_WEI",
+"start": 240,
+"end": 249
+},
+{
+"name": "嘉平",
+"dyn": "曹魏",
+"dynd": "SAN_GUO_WEI",
+"start": 249,
+"end": 254
+},
+{
+"name": "正元",
+"dyn": "曹魏",
+"dynd": "SAN_GUO_WEI",
+"start": 254,
+"end": 256
+},
+{
+"name": "甘露",
+"dyn": "曹魏",
+"dynd": "SAN_GUO_WEI",
+"start": 256,
+"end": 260
+},
+{
+"name": "景元",
+"dyn": "曹魏",
+"dynd": "SAN_GUO_WEI",
+"start": 260,
+"end": 264
+},
+{
+"name": "咸熙",
+"dyn": "曹魏",
+"dynd": "SAN_GUO_WEI",
+"start": 264,
+"end": 266
+},
+{
+"name": "章武",
+"dyn": "蜀汉",
+"dynd": "SAN_GUO_SHU",
+"start": 221,
+"end": 223
+},
+{
+"name": "建興",
+"dyn": "蜀汉",
+"dynd": "SAN_GUO_SHU",
+"start": 223,
+"end": 237
+},
+{
+"name": "延熙",
+"dyn": "蜀汉",
+"dynd": "SAN_GUO_SHU",
+"start": 238,
+"end": 257
+},
+{
+"name": "景耀",
+"dyn": "蜀汉",
+"dynd": "SAN_GUO_SHU",
+"start": 258,
+"end": 263
+},
+{
+"name": "炎興",
+"dyn": "蜀汉",
+"dynd": "SAN_GUO_SHU",
+"start": 263,
+"end": 263
+},
+{
+"name": "黃武",
+"dyn": "孙吴",
+"dynd": "SAN_GUO_WU",
+"start": 222,
+"end": 229
+},
+{
+"name": "黃龍",
+"dyn": "孙吴",
+"dynd": "SAN_GUO_WU",
+"start": 229,
+"end": 231
+},
+{
+"name": "嘉禾",
+"dyn": "孙吴",
+"dynd": "SAN_GUO_WU",
+"start": 232,
+"end": 238
+},
+{
+"name": "赤烏",
+"dyn": "孙吴",
+"dynd": "SAN_GUO_WU",
+"start": 238,
+"end": 251
+},
+{
+"name": "太元",
+"dyn": "孙吴",
+"dynd": "SAN_GUO_WU",
+"start": 251,
+"end": 252
+},
+{
+"name": "神鳳",
+"dyn": "孙吴",
+"dynd": "SAN_GUO_WU",
+"start": 252,
+"end": 252
+},
+{
+"name": "泰始",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 265,
+"end": 274
+},
+{
+"name": "咸寧",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 275,
+"end": 280
+},
+{
+"name": "太康",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 280,
+"end": 289
+},
+{
+"name": "太熙",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 290,
+"end": 290
+},
+{
+"name": "永熙",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 290,
+"end": 290
+},
+{
+"name": "永平",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 291,
+"end": 291
+},
+{
+"name": "元康",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 291,
+"end": 299
+},
+{
+"name": "永康",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 300,
+"end": 301
+},
+{
+"name": "永寧",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 301,
+"end": 302
+},
+{
+"name": "太安",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 302,
+"end": 303
+},
+{
+"name": "永安",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 304,
+"end": 304
+},
+{
+"name": "建武",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 304,
+"end": 304
+},
+{
+"name": "永興",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 304,
+"end": 306
+},
+{
+"name": "光熙",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 306,
+"end": 306
+},
+{
+"name": "永嘉",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 307,
+"end": 313
+},
+{
+"name": "建興",
+"dyn": "西晋",
+"dynd": "XI_JIN",
+"start": 313,
+"end": 316
+},
+{
+"name": "建武",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 317,
+"end": 318
+},
+{
+"name": "大興",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 318,
+"end": 321
+},
+{
+"name": "永昌",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 322,
+"end": 323
+},
+{
+"name": "太寧",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 323,
+"end": 326
+},
+{
+"name": "咸和",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 326,
+"end": 334
+},
+{
+"name": "咸康",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 335,
+"end": 342
+},
+{
+"name": "建元",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 343,
+"end": 344
+},
+{
+"name": "永和",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 345,
+"end": 356
+},
+{
+"name": "升平",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 357,
+"end": 361
+},
+{
+"name": "隆和",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 362,
+"end": 363
+},
+{
+"name": "興寧",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 363,
+"end": 365
+},
+{
+"name": "太和",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 366,
+"end": 371
+},
+{
+"name": "咸安",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 371,
+"end": 372
+},
+{
+"name": "寧康",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 373,
+"end": 375
+},
+{
+"name": "太元",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 376,
+"end": 396
+},
+{
+"name": "隆安",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 397,
+"end": 401
+},
+{
+"name": "元興",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 402,
+"end": 404
+},
+{
+"name": "義熙",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 405,
+"end": 418
+},
+{
+"name": "元熙",
+"dyn": "东晋",
+"dynd": "DONG_JIN",
+"start": 419,
+"end": 420
+},
+{
+"name": "永初",
+"dyn": "刘宋",
+"dynd": "LIU_SONG",
+"start": 420,
+"end": 422
+},
+{
+"name": "景平",
+"dyn": "刘宋",
+"dynd": "LIU_SONG",
+"start": 423,
+"end": 424
+},
+{
+"name": "元嘉",
+"dyn": "刘宋",
+"dynd": "LIU_SONG",
+"start": 424,
+"end": 453
+},
+{
+"name": "孝建",
+"dyn": "刘宋",
+"dynd": "LIU_SONG",
+"start": 454,
+"end": 456
+},
+{
+"name": "大明",
+"dyn": "刘宋",
+"dynd": "LIU_SONG",
+"start": 457,
+"end": 464
+},
+{
+"name": "永光",
+"dyn": "刘宋",
+"dynd": "LIU_SONG",
+"start": 465,
+"end": 465
+},
+{
+"name": "景和",
+"dyn": "刘宋",
+"dynd": "LIU_SONG",
+"start": 465,
+"end": 465
+},
+{
+"name": "泰始",
+"dyn": "刘宋",
+"dynd": "LIU_SONG",
+"start": 465,
+"end": 471
+},
+{
+"name": "泰豫",
+"dyn": "刘宋",
+"dynd": "LIU_SONG",
+"start": 472,
+"end": 472
+},
+{
+"name": "元徽",
+"dyn": "刘宋",
+"dynd": "LIU_SONG",
+"start": 473,
+"end": 477
+},
+{
+"name": "升明",
+"dyn": "刘宋",
+"dynd": "LIU_SONG",
+"start": 477,
+"end": 479
+},
+{
+"name": "建元",
+"dyn": "南齐",
+"dynd": "NAN_QI",
+"start": 479,
+"end": 482
+},
+{
+"name": "永明",
+"dyn": "南齐",
+"dynd": "NAN_QI",
+"start": 483,
+"end": 493
+},
+{
+"name": "隆昌",
+"dyn": "南齐",
+"dynd": "NAN_QI",
+"start": 494,
+"end": 494
+},
+{
+"name": "延興",
+"dyn": "南齐",
+"dynd": "NAN_QI",
+"start": 494,
+"end": 494
+},
+{
+"name": "建武",
+"dyn": "南齐",
+"dynd": "NAN_QI",
+"start": 494,
+"end": 498
+},
+{
+"name": "永泰",
+"dyn": "南齐",
+"dynd": "NAN_QI",
+"start": 498,
+"end": 498
+},
+{
+"name": "永元",
+"dyn": "南齐",
+"dynd": "NAN_QI",
+"start": 499,
+"end": 501
+},
+{
+"name": "中興",
+"dyn": "南齐",
+"dynd": "NAN_QI",
+"start": 501,
+"end": 502
+},
+{
+"name": "天監",
+"dyn": "南梁",
+"dynd": "NAN_LIANG",
+"start": 502,
+"end": 519
+},
+{
+"name": "普通",
+"dyn": "南梁",
+"dynd": "NAN_LIANG",
+"start": 520,
+"end": 527
+},
+{
+"name": "大通",
+"dyn": "南梁",
+"dynd": "NAN_LIANG",
+"start": 527,
+"end": 529
+},
+{
+"name": "中大通",
+"dyn": "南梁",
+"dynd": "NAN_LIANG",
+"start": 529,
+"end": 534
+},
+{
+"name": "大同",
+"dyn": "南梁",
+"dynd": "NAN_LIANG",
+"start": 535,
+"end": 546
+},
+{
+"name": "中大同",
+"dyn": "南梁",
+"dynd": "NAN_LIANG",
+"start": 546,
+"end": 547
+},
+{
+"name": "太清",
+"dyn": "南梁",
+"dynd": "NAN_LIANG",
+"start": 547,
+"end": 549
+},
+{
+"name": "大寶",
+"dyn": "南梁",
+"dynd": "NAN_LIANG",
+"start": 550,
+"end": 551
+},
+{
+"name": "承聖",
+"dyn": "南梁",
+"dynd": "NAN_LIANG",
+"start": 552,
+"end": 555
+},
+{
+"name": "紹泰",
+"dyn": "南梁",
+"dynd": "NAN_LIANG",
+"start": 555,
+"end": 556
+},
+{
+"name": "太平",
+"dyn": "南梁",
+"dynd": "NAN_LIANG",
+"start": 556,
+"end": 557
+},
+{
+"name": "永定",
+"dyn": "南陈",
+"dynd": "CHEN",
+"start": 557,
+"end": 559
+},
+{
+"name": "天嘉",
+"dyn": "南陈",
+"dynd": "CHEN",
+"start": 560,
+"end": 566
+},
+{
+"name": "天康",
+"dyn": "南陈",
+"dynd": "CHEN",
+"start": 566,
+"end": 566
+},
+{
+"name": "光大",
+"dyn": "南陈",
+"dynd": "CHEN",
+"start": 567,
+"end": 568
+},
+{
+"name": "太建",
+"dyn": "南陈",
+"dynd": "CHEN",
+"start": 569,
+"end": 582
+},
+{
+"name": "至德",
+"dyn": "南陈",
+"dynd": "CHEN",
+"start": 583,
+"end": 586
+},
+{
+"name": "禎明",
+"dyn": "南陈",
+"dynd": "CHEN",
+"start": 587,
+"end": 589
+},
+{
+"name": "登國",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 386,
+"end": 396
+},
+{
+"name": "皇始",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 396,
+"end": 398
+},
+{
+"name": "天興",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 398,
+"end": 404
+},
+{
+"name": "天賜",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 404,
+"end": 409
+},
+{
+"name": "永興",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 409,
+"end": 413
+},
+{
+"name": "神瑞",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 414,
+"end": 416
+},
+{
+"name": "泰常",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 416,
+"end": 423
+},
+{
+"name": "始光",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 424,
+"end": 428
+},
+{
+"name": "神麚",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 428,
+"end": 431
+},
+{
+"name": "延和",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 432,
+"end": 434
+},
+{
+"name": "太延",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 435,
+"end": 440
+},
+{
+"name": "太平真君",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 440,
+"end": 451
+},
+{
+"name": "正平",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 451,
+"end": 452
+},
+{
+"name": "承平",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 452,
+"end": 452
+},
+{
+"name": "興安",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 452,
+"end": 454
+},
+{
+"name": "興光",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 454,
+"end": 455
+},
+{
+"name": "太安",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 455,
+"end": 459
+},
+{
+"name": "和平",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 460,
+"end": 465
+},
+{
+"name": "天安",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 466,
+"end": 467
+},
+{
+"name": "皇興",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 467,
+"end": 471
+},
+{
+"name": "延興",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 471,
+"end": 476
+},
+{
+"name": "承明",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 476,
+"end": 476
+},
+{
+"name": "太和",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 477,
+"end": 499
+},
+{
+"name": "景明",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 500,
+"end": 504
+},
+{
+"name": "正始",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 504,
+"end": 508
+},
+{
+"name": "永平",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 508,
+"end": 512
+},
+{
+"name": "延昌",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 512,
+"end": 515
+},
+{
+"name": "熙平",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 516,
+"end": 518
+},
+{
+"name": "神龜",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 518,
+"end": 520
+},
+{
+"name": "正光",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 520,
+"end": 525
+},
+{
+"name": "孝昌",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 525,
+"end": 528
+},
+{
+"name": "武泰",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 528,
+"end": 528
+},
+{
+"name": "建義",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 528,
+"end": 528
+},
+{
+"name": "永安",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 528,
+"end": 530
+},
+{
+"name": "建明",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 530,
+"end": 531
+},
+{
+"name": "普泰",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 531,
+"end": 532
+},
+{
+"name": "中興",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 531,
+"end": 532
+},
+{
+"name": "太昌",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 532,
+"end": 532
+},
+{
+"name": "永興",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 532,
+"end": 532
+},
+{
+"name": "永熙",
+"dyn": "北魏",
+"dynd": "BEI_WEI",
+"start": 532,
+"end": 534
+},
+{
+"name": "天平",
+"dyn": "东魏",
+"dynd": "DONG_WEI",
+"start": 534,
+"end": 537
+},
+{
+"name": "元象",
+"dyn": "东魏",
+"dynd": "DONG_WEI",
+"start": 538,
+"end": 539
+},
+{
+"name": "興和",
+"dyn": "东魏",
+"dynd": "DONG_WEI",
+"start": 539,
+"end": 542
+},
+{
+"name": "武定",
+"dyn": "东魏",
+"dynd": "DONG_WEI",
+"start": 543,
+"end": 550
+},
+{
+"name": "大統",
+"dyn": "西魏",
+"dynd": "XI_WEI",
+"start": 535,
+"end": 551
+},
+{
+"name": "天保",
+"dyn": "北齐",
+"dynd": "BEI_QI",
+"start": 550,
+"end": 559
+},
+{
+"name": "乾明",
+"dyn": "北齐",
+"dynd": "BEI_QI",
+"start": 560,
+"end": 560
+},
+{
+"name": "皇建",
+"dyn": "北齐",
+"dynd": "BEI_QI",
+"start": 560,
+"end": 561
+},
+{
+"name": "太寧",
+"dyn": "北齐",
+"dynd": "BEI_QI",
+"start": 561,
+"end": 562
+},
+{
+"name": "河清",
+"dyn": "北齐",
+"dynd": "BEI_QI",
+"start": 562,
+"end": 565
+},
+{
+"name": "武平",
+"dyn": "北齐",
+"dynd": "BEI_QI",
+"start": 570,
+"end": 576
+},
+{
+"name": "隆化",
+"dyn": "北齐",
+"dynd": "BEI_QI",
+"start": 576,
+"end": 576
+},
+{
+"name": "承光",
+"dyn": "北齐",
+"dynd": "BEI_QI",
+"start": 577,
+"end": 577
+},
+{
+"name": "武成",
+"dyn": "北周",
+"dynd": "BEI_ZHOU",
+"start": 559,
+"end": 560
+},
+{
+"name": "保定",
+"dyn": "北周",
+"dynd": "BEI_ZHOU",
+"start": 561,
+"end": 565
+},
+{
+"name": "天和",
+"dyn": "北周",
+"dynd": "BEI_ZHOU",
+"start": 566,
+"end": 572
+},
+{
+"name": "建德",
+"dyn": "北周",
+"dynd": "BEI_ZHOU",
+"start": 572,
+"end": 578
+},
+{
+"name": "宣政",
+"dyn": "北周",
+"dynd": "BEI_ZHOU",
+"start": 578,
+"end": 579
+},
+{
+"name": "大成",
+"dyn": "北周",
+"dynd": "BEI_ZHOU",
+"start": 579,
+"end": 579
+},
+{
+"name": "大象",
+"dyn": "北周",
+"dynd": "BEI_ZHOU",
+"start": 579,
+"end": 581
+},
+{
+"name": "大定",
+"dyn": "北周",
+"dynd": "BEI_ZHOU",
+"start": 581,
+"end": 581
+},
+{
+"name": "開皇",
+"dyn": "隋",
+"dynd": "SUI",
+"start": 581,
+"end": 600
+},
+{
+"name": "仁壽",
+"dyn": "隋",
+"dynd": "SUI",
+"start": 601,
+"end": 604
+},
+{
+"name": "大業",
+"dyn": "隋",
+"dynd": "SUI",
+"start": 605,
+"end": 618
+},
+{
+"name": "義寧",
+"dyn": "隋",
+"dynd": "SUI",
+"start": 617,
+"end": 618
+},
+{
+"name": "皇泰",
+"dyn": "隋",
+"dynd": "SUI",
+"start": 618,
+"end": 619
+},
+{
+"name": "武德",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 618,
+"end": 626
+},
+{
+"name": "貞觀",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 627,
+"end": 649
+},
+{
+"name": "永徽",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 650,
+"end": 655
+},
+{
+"name": "顯慶",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 656,
+"end": 661
+},
+{
+"name": "龍朔",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 661,
+"end": 663
+},
+{
+"name": "麟德",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 664,
+"end": 665
+},
+{
+"name": "乾封",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 666,
+"end": 668
+},
+{
+"name": "總章",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 668,
+"end": 670
+},
+{
+"name": "咸亨",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 670,
+"end": 674
+},
+{
+"name": "上元",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 674,
+"end": 676
+},
+{
+"name": "儀鳳",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 676,
+"end": 679
+},
+{
+"name": "調露",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 679,
+"end": 680
+},
+{
+"name": "永隆",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 680,
+"end": 681
+},
+{
+"name": "開耀",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 681,
+"end": 682
+},
+{
+"name": "永淳",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 682,
+"end": 683
+},
+{
+"name": "弘道",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 683,
+"end": 684
+},
+{
+"name": "嗣聖",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 684,
+"end": 684
+},
+{
+"name": "文明",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 684,
+"end": 684
+},
+{
+"name": "光宅",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 684,
+"end": 684
+},
+{
+"name": "垂拱",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 685,
+"end": 688
+},
+{
+"name": "永昌",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 689,
+"end": 689
+},
+{
+"name": "載初",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 689,
+"end": 690
+},
+{
+"name": "天授",
+"dyn": "武周",
+"dynd": "WU_ZHOU",
+"start": 690,
+"end": 692
+},
+{
+"name": "如意",
+"dyn": "武周",
+"dynd": "WU_ZHOU",
+"start": 692,
+"end": 692
+},
+{
+"name": "長壽",
+"dyn": "武周",
+"dynd": "WU_ZHOU",
+"start": 692,
+"end": 694
+},
+{
+"name": "延載",
+"dyn": "武周",
+"dynd": "WU_ZHOU",
+"start": 694,
+"end": 694
+},
+{
+"name": "證聖",
+"dyn": "武周",
+"dynd": "WU_ZHOU",
+"start": 695,
+"end": 695
+},
+{
+"name": "天冊萬歲",
+"dyn": "武周",
+"dynd": "WU_ZHOU",
+"start": 695,
+"end": 696
+},
+{
+"name": "萬歲登封",
+"dyn": "武周",
+"dynd": "WU_ZHOU",
+"start": 696,
+"end": 696
+},
+{
+"name": "萬歲通天",
+"dyn": "武周",
+"dynd": "WU_ZHOU",
+"start": 696,
+"end": 697
+},
+{
+"name": "神功",
+"dyn": "武周",
+"dynd": "WU_ZHOU",
+"start": 697,
+"end": 697
+},
+{
+"name": "聖曆",
+"dyn": "武周",
+"dynd": "WU_ZHOU",
+"start": 698,
+"end": 700
+},
+{
+"name": "久視",
+"dyn": "武周",
+"dynd": "WU_ZHOU",
+"start": 700,
+"end": 701
+},
+{
+"name": "大足",
+"dyn": "武周",
+"dynd": "WU_ZHOU",
+"start": 701,
+"end": 701
+},
+{
+"name": "長安",
+"dyn": "武周",
+"dynd": "WU_ZHOU",
+"start": 701,
+"end": 705
+},
+{
+"name": "神龍",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 705,
+"end": 707
+},
+{
+"name": "景龍",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 707,
+"end": 710
+},
+{
+"name": "景雲",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 710,
+"end": 712
+},
+{
+"name": "太極",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 712,
+"end": 712
+},
+{
+"name": "延和",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 712,
+"end": 712
+},
+{
+"name": "先天",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 712,
+"end": 713
+},
+{
+"name": "開元",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 713,
+"end": 741
+},
+{
+"name": "天寶",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 742,
+"end": 756
+},
+{
+"name": "至德",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 756,
+"end": 758
+},
+{
+"name": "聖武",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 756,
+"end": 757
+},
+{
+"name": "乾元",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 758,
+"end": 760
+},
+{
+"name": "上元",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 760,
+"end": 762
+},
+{
+"name": "寶應",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 762,
+"end": 763
+},
+{
+"name": "廣德",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 763,
+"end": 764
+},
+{
+"name": "永泰",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 765,
+"end": 766
+},
+{
+"name": "大曆",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 766,
+"end": 779
+},
+{
+"name": "建中",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 780,
+"end": 783
+},
+{
+"name": "興元",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 784,
+"end": 784
+},
+{
+"name": "貞元",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 785,
+"end": 805
+},
+{
+"name": "永貞",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 805,
+"end": 805
+},
+{
+"name": "元和",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 806,
+"end": 820
+},
+{
+"name": "長慶",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 821,
+"end": 824
+},
+{
+"name": "寶曆",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 825,
+"end": 827
+},
+{
+"name": "大和",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 827,
+"end": 835
+},
+{
+"name": "開成",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 836,
+"end": 840
+},
+{
+"name": "會昌",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 841,
+"end": 846
+},
+{
+"name": "大中",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 847,
+"end": 860
+},
+{
+"name": "咸通",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 860,
+"end": 874
+},
+{
+"name": "乾符",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 874,
+"end": 879
+},
+{
+"name": "廣明",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 880,
+"end": 881
+},
+{
+"name": "中和",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 881,
+"end": 885
+},
+{
+"name": "光啟",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 885,
+"end": 888
+},
+{
+"name": "文德",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 888,
+"end": 888
+},
+{
+"name": "龍紀",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 889,
+"end": 889
+},
+{
+"name": "大順",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 890,
+"end": 891
+},
+{
+"name": "景福",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 892,
+"end": 893
+},
+{
+"name": "乾寧",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 894,
+"end": 898
+},
+{
+"name": "光化",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 898,
+"end": 901
+},
+{
+"name": "天復",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 901,
+"end": 904
+},
+{
+"name": "天祐",
+"dyn": "唐",
+"dynd": "TANG",
+"start": 904,
+"end": 907
+},
+{
+"name": "開平",
+"dyn": "后梁",
+"dynd": "HOU_LIANG",
+"start": 907,
+"end": 911
+},
+{
+"name": "乾化",
+"dyn": "后梁",
+"dynd": "HOU_LIANG",
+"start": 911,
+"end": 915
+},
+{
+"name": "貞明",
+"dyn": "后梁",
+"dynd": "HOU_LIANG",
+"start": 915,
+"end": 921
+},
+{
+"name": "龍德",
+"dyn": "后梁",
+"dynd": "HOU_LIANG",
+"start": 921,
+"end": 923
+},
+{
+"name": "同光",
+"dyn": "后唐",
+"dynd": "HOU_TANG",
+"start": 923,
+"end": 926
+},
+{
+"name": "天成",
+"dyn": "后唐",
+"dynd": "HOU_TANG",
+"start": 926,
+"end": 930
+},
+{
+"name": "長興",
+"dyn": "后唐",
+"dynd": "HOU_TANG",
+"start": 930,
+"end": 934
+},
+{
+"name": "應順",
+"dyn": "后唐",
+"dynd": "HOU_TANG",
+"start": 934,
+"end": 934
+},
+{
+"name": "清泰",
+"dyn": "后唐",
+"dynd": "HOU_TANG",
+"start": 934,
+"end": 936
+},
+{
+"name": "天福",
+"dyn": "后晋",
+"dynd": "HOU_JIN",
+"start": 936,
+"end": 944
+},
+{
+"name": "開運",
+"dyn": "后晋",
+"dynd": "HOU_JIN",
+"start": 944,
+"end": 947
+},
+{
+"name": "天福",
+"dyn": "后汉",
+"dynd": "HOU_HAN",
+"start": 947,
+"end": 948
+},
+{
+"name": "乾祐",
+"dyn": "后汉",
+"dynd": "HOU_HAN",
+"start": 948,
+"end": 951
+},
+{
+"name": "廣順",
+"dyn": "后周",
+"dynd": "HOU_ZHOU",
+"start": 951,
+"end": 954
+},
+{
+"name": "顯德",
+"dyn": "后周",
+"dynd": "HOU_ZHOU",
+"start": 954,
+"end": 960
+},
+{
+"name": "神冊",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 916,
+"end": 922
+},
+{
+"name": "天贊",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 922,
+"end": 926
+},
+{
+"name": "天顯",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 926,
+"end": 937
+},
+{
+"name": "會同",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 937,
+"end": 947
+},
+{
+"name": "大同",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 947,
+"end": 947
+},
+{
+"name": "天祿",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 947,
+"end": 951
+},
+{
+"name": "應曆",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 951,
+"end": 969
+},
+{
+"name": "保寧",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 969,
+"end": 979
+},
+{
+"name": "乾亨",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 979,
+"end": 982
+},
+{
+"name": "統和",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 983,
+"end": 1012
+},
+{
+"name": "開泰",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 1012,
+"end": 1021
+},
+{
+"name": "太平",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 1021,
+"end": 1031
+},
+{
+"name": "景福",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 1031,
+"end": 1032
+},
+{
+"name": "重熙",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 1032,
+"end": 1055
+},
+{
+"name": "清寧",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 1055,
+"end": 1064
+},
+{
+"name": "咸雍",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 1065,
+"end": 1074
+},
+{
+"name": "太康",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 1075,
+"end": 1084
+},
+{
+"name": "大安",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 1085,
+"end": 1094
+},
+{
+"name": "壽昌",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 1095,
+"end": 1101
+},
+{
+"name": "乾統",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 1101,
+"end": 1110
+},
+{
+"name": "天慶",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 1111,
+"end": 1120
+},
+{
+"name": "保大",
+"dyn": "辽",
+"dynd": "LIAO",
+"start": 1121,
+"end": 1125
+},
+{
+"name": "顯道",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1032,
+"end": 1034
+},
+{
+"name": "開運",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1034,
+"end": 1034
+},
+{
+"name": "廣平",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1035,
+"end": 1036
+},
+{
+"name": "大慶",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1036,
+"end": 1038
+},
+{
+"name": "天授禮法延祚",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1038,
+"end": 1048
+},
+{
+"name": "延嗣寧國",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1048,
+"end": 1049
+},
+{
+"name": "天祐垂聖",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1050,
+"end": 1052
+},
+{
+"name": "福聖承道",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1053,
+"end": 1056
+},
+{
+"name": "奲都",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1057,
+"end": 1062
+},
+{
+"name": "拱化",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1063,
+"end": 1067
+},
+{
+"name": "乾道",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1067,
+"end": 1069
+},
+{
+"name": "天賜禮盛國慶",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1070,
+"end": 1074
+},
+{
+"name": "大安",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1075,
+"end": 1085
+},
+{
+"name": "天安禮定",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1086,
+"end": 1086
+},
+{
+"name": "天祐民安",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1086,
+"end": 1089
+},
+{
+"name": "天儀治平",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1089,
+"end": 1094
+},
+{
+"name": "天祐民安",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1094,
+"end": 1098
+},
+{
+"name": "永安",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1098,
+"end": 1101
+},
+{
+"name": "貞觀",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1101,
+"end": 1113
+},
+{
+"name": "雍寧",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1114,
+"end": 1118
+},
+{
+"name": "元慶",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1119,
+"end": 1126
+},
+{
+"name": "禮德",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1127,
+"end": 1133
+},
+{
+"name": "大慶",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1134,
+"end": 1139
+},
+{
+"name": "天盛",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1149,
+"end": 1169
+},
+{
+"name": "乾祐",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1170,
+"end": 1193
+},
+{
+"name": "天慶",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1194,
+"end": 1205
+},
+{
+"name": "應天",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1206,
+"end": 1206
+},
+{
+"name": "皇建",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1210,
+"end": 1211
+},
+{
+"name": "光定",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1212,
+"end": 1223
+},
+{
+"name": "乾定",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1223,
+"end": 1226
+},
+{
+"name": "寶義",
+"dyn": "西夏",
+"dynd": "XI_XIA",
+"start": 1226,
+"end": 1227
+},
+{
+"name": "收國",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1115,
+"end": 1116
+},
+{
+"name": "天輔",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1117,
+"end": 1122
+},
+{
+"name": "天會",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1123,
+"end": 1137
+},
+{
+"name": "天眷",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1138,
+"end": 1140
+},
+{
+"name": "皇統",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1141,
+"end": 1148
+},
+{
+"name": "天德",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1149,
+"end": 1152
+},
+{
+"name": "貞元",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1153,
+"end": 1155
+},
+{
+"name": "正隆",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1156,
+"end": 1160
+},
+{
+"name": "大定",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1161,
+"end": 1189
+},
+{
+"name": "明昌",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1190,
+"end": 1195
+},
+{
+"name": "承安",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1196,
+"end": 1200
+},
+{
+"name": "泰和",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1201,
+"end": 1208
+},
+{
+"name": "大安",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1209,
+"end": 1211
+},
+{
+"name": "崇慶",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1212,
+"end": 1212
+},
+{
+"name": "至寧",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1213,
+"end": 1213
+},
+{
+"name": "貞祐",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1213,
+"end": 1216
+},
+{
+"name": "興定",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1217,
+"end": 1221
+},
+{
+"name": "元光",
+"dyn": "金",
+"dynd": "JIN_DYNASTY",
+"start": 1221,
+"end": 1223
+},
+{
+"name": "建隆",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 960,
+"end": 963
+},
+{
+"name": "乾德",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 963,
+"end": 968
+},
+{
+"name": "開寶",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 968,
+"end": 976
+},
+{
+"name": "太平興國",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 976,
+"end": 984
+},
+{
+"name": "雍熙",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 984,
+"end": 987
+},
+{
+"name": "端拱",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 988,
+"end": 989
+},
+{
+"name": "淳化",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 990,
+"end": 994
+},
+{
+"name": "至道",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 995,
+"end": 997
+},
+{
+"name": "咸平",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 998,
+"end": 1003
+},
+{
+"name": "景德",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1004,
+"end": 1007
+},
+{
+"name": "大中祥符",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1008,
+"end": 1016
+},
+{
+"name": "天禧",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1017,
+"end": 1021
+},
+{
+"name": "乾興",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1022,
+"end": 1022
+},
+{
+"name": "天聖",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1023,
+"end": 1032
+},
+{
+"name": "明道",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1032,
+"end": 1033
+},
+{
+"name": "景祐",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1034,
+"end": 1038
+},
+{
+"name": "寶元",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1038,
+"end": 1040
+},
+{
+"name": "康定",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1040,
+"end": 1041
+},
+{
+"name": "慶曆",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1041,
+"end": 1048
+},
+{
+"name": "皇祐",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1049,
+"end": 1054
+},
+{
+"name": "至和",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1054,
+"end": 1056
+},
+{
+"name": "嘉祐",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1056,
+"end": 1063
+},
+{
+"name": "治平",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1064,
+"end": 1067
+},
+{
+"name": "熙寧",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1068,
+"end": 1077
+},
+{
+"name": "元豐",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1078,
+"end": 1085
+},
+{
+"name": "元祐",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1086,
+"end": 1094
+},
+{
+"name": "紹聖",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1094,
+"end": 1098
+},
+{
+"name": "元符",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1098,
+"end": 1100
+},
+{
+"name": "建中靖國",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1101,
+"end": 1101
+},
+{
+"name": "崇寧",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1102,
+"end": 1106
+},
+{
+"name": "大觀",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1107,
+"end": 1110
+},
+{
+"name": "政和",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1111,
+"end": 1118
+},
+{
+"name": "重和",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1118,
+"end": 1119
+},
+{
+"name": "宣和",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1119,
+"end": 1125
+},
+{
+"name": "靖康",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1126,
+"end": 1127
+},
+{
+"name": "建炎",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1127,
+"end": 1130
+},
+{
+"name": "紹興",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1131,
+"end": 1162
+},
+{
+"name": "隆興",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1163,
+"end": 1164
+},
+{
+"name": "乾道",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1165,
+"end": 1173
+},
+{
+"name": "淳熙",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1174,
+"end": 1189
+},
+{
+"name": "紹熙",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1190,
+"end": 1194
+},
+{
+"name": "慶元",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1195,
+"end": 1200
+},
+{
+"name": "嘉泰",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1201,
+"end": 1204
+},
+{
+"name": "開禧",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1205,
+"end": 1207
+},
+{
+"name": "嘉定",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1208,
+"end": 1224
+},
+{
+"name": "寶慶",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1225,
+"end": 1227
+},
+{
+"name": "紹定",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1228,
+"end": 1233
+},
+{
+"name": "端平",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1234,
+"end": 1236
+},
+{
+"name": "嘉熙",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1237,
+"end": 1240
+},
+{
+"name": "淳祐",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1241,
+"end": 1252
+},
+{
+"name": "寶祐",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1253,
+"end": 1258
+},
+{
+"name": "開慶",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1259,
+"end": 1259
+},
+{
+"name": "景定",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1260,
+"end": 1264
+},
+{
+"name": "咸淳",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1265,
+"end": 1274
+},
+{
+"name": "德祐",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1275,
+"end": 1276
+},
+{
+"name": "景炎",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1276,
+"end": 1278
+},
+{
+"name": "祥興",
+"dyn": "宋",
+"dynd": "SONG",
+"start": 1278,
+"end": 1279
+},
+{
+"name": "中統",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1260,
+"end": 1264
+},
+{
+"name": "至元 (世祖)",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1264,
+"end": 1294
+},
+{
+"name": "元貞",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1295,
+"end": 1297
+},
+{
+"name": "大德",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1297,
+"end": 1307
+},
+{
+"name": "至大",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1308,
+"end": 1311
+},
+{
+"name": "皇慶",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1312,
+"end": 1313
+},
+{
+"name": "延祐",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1314,
+"end": 1320
+},
+{
+"name": "至治",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1321,
+"end": 1323
+},
+{
+"name": "泰定",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1324,
+"end": 1328
+},
+{
+"name": "致和",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1328,
+"end": 1328
+},
+{
+"name": "天順",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1328,
+"end": 1328
+},
+{
+"name": "天曆",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1328,
+"end": 1330
+},
+{
+"name": "至順",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1330,
+"end": 1333
+},
+{
+"name": "元統",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1333,
+"end": 1335
+},
+{
+"name": "至元 (順帝)",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1335,
+"end": 1340
+},
+{
+"name": "至正",
+"dyn": "元",
+"dynd": "YUAN",
+"start": 1341,
+"end": 1368
+},
+{
+"name": "洪武",
+"dyn": "明",
+"dynd": "MING",
+"start": 1368,
+"end": 1398
+},
+{
+"name": "建文",
+"dyn": "明",
+"dynd": "MING",
+"start": 1399,
+"end": 1402
+},
+{
+"name": "永樂",
+"dyn": "明",
+"dynd": "MING",
+"start": 1403,
+"end": 1424
+},
+{
+"name": "洪熙",
+"dyn": "明",
+"dynd": "MING",
+"start": 1425,
+"end": 1425
+},
+{
+"name": "宣德",
+"dyn": "明",
+"dynd": "MING",
+"start": 1426,
+"end": 1435
+},
+{
+"name": "正統",
+"dyn": "明",
+"dynd": "MING",
+"start": 1436,
+"end": 1449
+},
+{
+"name": "景泰",
+"dyn": "明",
+"dynd": "MING",
+"start": 1450,
+"end": 1457
+},
+{
+"name": "天順",
+"dyn": "明",
+"dynd": "MING",
+"start": 1457,
+"end": 1464
+},
+{
+"name": "成化",
+"dyn": "明",
+"dynd": "MING",
+"start": 1465,
+"end": 1487
+},
+{
+"name": "弘治",
+"dyn": "明",
+"dynd": "MING",
+"start": 1488,
+"end": 1505
+},
+{
+"name": "正德",
+"dyn": "明",
+"dynd": "MING",
+"start": 1506,
+"end": 1521
+},
+{
+"name": "嘉靖",
+"dyn": "明",
+"dynd": "MING",
+"start": 1522,
+"end": 1566
+},
+{
+"name": "隆慶",
+"dyn": "明",
+"dynd": "MING",
+"start": 1567,
+"end": 1572
+},
+{
+"name": "萬曆",
+"dyn": "明",
+"dynd": "MING",
+"start": 1573,
+"end": 1620
+},
+{
+"name": "泰昌",
+"dyn": "明",
+"dynd": "MING",
+"start": 1620,
+"end": 1620
+},
+{
+"name": "天啟",
+"dyn": "明",
+"dynd": "MING",
+"start": 1621,
+"end": 1627
+},
+{
+"name": "崇禎",
+"dyn": "明",
+"dynd": "MING",
+"start": 1628,
+"end": 1644
+},
+{
+"name": "順治",
+"dyn": "QING",
+"dynd": "QING",
+"start": 1644,
+"end": 1661
+},
+{
+"name": "康熙",
+"dyn": "QING",
+"dynd": "QING",
+"start": 1662,
+"end": 1722
+},
+{
+"name": "雍正",
+"dyn": "QING",
+"dynd": "QING",
+"start": 1723,
+"end": 1735
+},
+{
+"name": "乾隆",
+"dyn": "QING",
+"dynd": "QING",
+"start": 1736,
+"end": 1795
+},
+{
+"name": "嘉慶",
+"dyn": "QING",
+"dynd": "QING",
+"start": 1796,
+"end": 1820
+},
+{
+"name": "道光",
+"dyn": "QING",
+"dynd": "QING",
+"start": 1821,
+"end": 1850
+},
+{
+"name": "咸豐",
+"dyn": "QING",
+"dynd": "QING",
+"start": 1851,
+"end": 1861
+},
+{
+"name": "同治",
+"dyn": "QING",
+"dynd": "QING",
+"start": 1862,
+"end": 1874
+},
+{
+"name": "光緒",
+"dyn": "QING",
+"dynd": "QING",
+"start": 1875,
+"end": 1908
+},
+{
+"name": "宣統",
+"dyn": "QING",
+"dynd": "QING",
+"start": 1909,
+"end": 1912
+},
+{
+"name": "高帝",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -205,
+"end": -195
+},
+{
+"name": "惠帝",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -193,
+"end": -188
+},
+{
+"name": "高后",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -186,
+"end": -180
+},
+{
+"name": "文帝",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -178,
+"end": -157
+},
+{
+"name": "景帝",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -155,
+"end": -141
+},
+{
+"name": "文帝后元",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -162,
+"end": -158
+},
+{
+"name": "景帝中元",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -148,
+"end": -144
+},
+{
+"name": "景帝后元",
+"dyn": "西汉",
+"dynd": "XI_HAN",
+"start": -142,
+"end": -141
+},
+{
+"name": "更始",
+"dyn": "更始",
+"dynd": "GENG_SH",
+"start": 23,
+"end": 25
+},
+{
+"name": "隐公",
+"dyn": "春秋",
+"dynd": "CHUNQIU",
+"start": -721,
+"end": -710
+},
+{
+"name": "桓公",
+"dyn": "春秋",
+"dynd": "CHUNQIU",
+"start": -710,
+"end": -692
+},
+{
+"name": "庄公",
+"dyn": "春秋",
+"dynd": "CHUNQIU",
+"start": -692,
+"end": -660
+},
+{
+"name": "闵公",
+"dyn": "春秋",
+"dynd": "CHUNQIU",
+"start": -660,
+"end": -658
+},
+{
+"name": "僖公",
+"dyn": "春秋",
+"dynd": "CHUNQIU",
+"start": -658,
+"end": -625
+},
+{
+"name": "文公",
+"dyn": "春秋",
+"dynd": "CHUNQIU",
+"start": -625,
+"end": -607
+},
+{
+"name": "宣公",
+"dyn": "春秋",
+"dynd": "CHUNQIU",
+"start": -607,
+"end": -589
+},
+{
+"name": "成公",
+"dyn": "春秋",
+"dynd": "CHUNQIU",
+"start": -589,
+"end": -571
+},
+{
+"name": "襄公",
+"dyn": "春秋",
+"dynd": "CHUNQIU",
+"start": -571,
+"end": -540
+},
+{
+"name": "昭公",
+"dyn": "春秋",
+"dynd": "CHUNQIU",
+"start": -540,
+"end": -508
+},
+{
+"name": "定公",
+"dyn": "春秋",
+"dynd": "CHUNQIU",
+"start": -508,
+"end": -493
+},
+{
+"name": "哀公",
+"dyn": "春秋",
+"dynd": "CHUNQIU",
+"start": -493,
+"end": -467
+}
+]
