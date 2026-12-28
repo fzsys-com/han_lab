@@ -91,6 +91,10 @@ tr.detail td{background:#101720;border-bottom:1px solid var(--line2);padding:0}
 table#tblColl{min-width:1560px}
 table#tblColl th{cursor:pointer}
 tr.coll-pub td{background:rgba(210,168,255,.05)}
+tr.coll-group{cursor:pointer}
+tr.coll-group td:first-child{color:var(--gold)}
+tr.coll-child td{background:rgba(88,166,255,.04)}
+tr.coll-child td:first-child{padding-left:22px}
 table.mini{min-width:0;width:100%}
 table.mini th{position:static;background:#18202b;cursor:pointer;box-shadow:none}
 table.mini td,table.mini th{padding:5px 8px}
@@ -220,6 +224,7 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
         对照本取中文维基文库二十四史（非四库系统：点校本／百衲本等，卷页经清洗，去今人校勘记与标点）。
         两本均归一化为简体并合并异体字形后逐字对齐（difflib），差异按<b>改字 / 异文 / 他本多字 / 四库脱字 / 字形异体</b>分类；
         「字形异体」为两本转录用字差异（如 寛/宽、懐/怀），不算篡改，可在类别中单独查看。默认视图列出全部自动校勘异文与公开识别记录、隐藏字形异体；公开识别记录固定排在最前（按编号排序时）。
+        <b>收敛折叠</b>：替换字眼（类别 + 四库字 → 他本字）完全一致的自动校勘行默认折叠为一组（共出现 N 次、分布于多少史书/卷），点组行可展开全部明细；用工具栏开关可关闭折叠恢复逐行显示。折叠只按字眼聚合，不合并不同上下文。
         另收录已公开报道或研究著录的四库删改、讳改、篡改识别记录（来源标注于出处）。
       </p>
       <div class="toolbar" style="margin-bottom:8px">
@@ -241,6 +246,7 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
           <option value="auto">仅自动校勘</option>
           <option value="pub">仅公开记录</option>
         </select>
+        <button class="btn" id="cFold" title="按「类别 + 四库字 → 他本字」完全一致折叠重复行，点组行可展开明细">折叠同字替换：开</button>
         <button class="btn" id="cReset">重置</button>
         <span class="sp"></span>
         <span class="count" id="cCount"></span>
@@ -1044,7 +1050,7 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
 
   // ---------------- 四库全书勘误 tab ----------------
   var COLL = (typeof window.__COLLATION__ !== 'undefined') ? window.__COLLATION__ : {auto: [], public: []};
-  var CSTAT = {q:'', book:'', cat:'key', src:'all', sort:{k:'id', dir:'asc'}, page:1, size:100, rows:null};
+  var CSTAT = {q:'', book:'', cat:'key', src:'all', sort:{k:'id', dir:'asc'}, page:1, size:100, rows:null, folded:true, expanded:{}};
   var CAT_ORDER = ['改字','异文','他本多字','四库脱字','字形异体'];
   function buildCollRows(){
     var rows = [];
@@ -1087,35 +1093,91 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
     });
     return out;
   }
+  function collKey(r){ return r.cat + '\u0001' + (r.siku||'') + '\u0001' + (r.wiki||''); }
+  function collRowHtml(r, cls){
+    return '<tr class="'+cls+'">' +
+      '<td class="num">'+esc(r.id)+'</td>' +
+      '<td class="num">'+esc(r.src)+'</td>' +
+      '<td class="num">'+esc(r.book)+'</td>' +
+      '<td class="num">'+esc(r.juan)+'</td>' +
+      '<td class="num">'+esc(r.cat)+'</td>' +
+      '<td class="txt"><span class="t" style="max-width:240px">'+esc(r.siku||'—')+'</span></td>' +
+      '<td class="txt"><span class="t" style="max-width:240px">'+esc(r.wiki||'—')+'</span></td>' +
+      '<td class="txt"><span class="t" style="max-width:260px">'+esc(r.ctx||'—')+'</span></td>' +
+      '<td class="txt"><span class="t" style="max-width:200px">'+esc(r.srcnote||'—')+'</span></td>' +
+    '</tr>';
+  }
+  function foldColl(rows){
+    // 仅折叠自动校勘中 (类别, 四库字, 他本字) 完全一致且 ≥2 条的行；公开记录永不折叠
+    var groups = new Map();
+    rows.forEach(function(r){
+      if(r.src !== '自动') return;
+      var k = collKey(r);
+      if(!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(r);
+    });
+    var seen = new Set(), units = [];
+    rows.forEach(function(r){
+      if(r.src !== '自动'){ units.push({single: r}); return; }
+      var k = collKey(r), g = groups.get(k);
+      if(g.length < 2){ units.push({single: r}); return; }
+      if(seen.has(k)) return;   // 已并入前面创建的组
+      seen.add(k);
+      var totalN = g.reduce(function(a, x){ return a + (x.n || 1); }, 0);
+      var books = [], juans = [];
+      g.forEach(function(x){ if(books.indexOf(x.book) < 0) books.push(x.book); if(juans.indexOf(x.juan) < 0) juans.push(x.juan); });
+      units.push({group: true, key: k, members: g, rep: g[0],
+        bookTxt: books.length > 1 ? '多书（' + books.length + ' 部）' : books[0],
+        juanTxt: juans.length > 1 ? '多卷（' + juans.length + ' 卷）' : juans[0],
+        totalN: totalN});
+    });
+    return units;
+  }
   function drawColl(){
     var rows = collFilter();
-    var pages = Math.max(1, Math.ceil(rows.length/CSTAT.size));
+    var units = CSTAT.folded ? foldColl(rows) : rows.map(function(r){ return {single: r}; });
+    var pages = Math.max(1, Math.ceil(units.length/CSTAT.size));
     if(CSTAT.page>pages) CSTAT.page = pages;
-    var start = (CSTAT.page-1)*CSTAT.size, end = Math.min(start+CSTAT.size, rows.length);
+    var start = (CSTAT.page-1)*CSTAT.size, end = Math.min(start+CSTAT.size, units.length);
     var parts = [];
     for(var i=start;i<end;i++){
-      var r = rows[i];
-      parts.push('<tr class="'+(r.src==='公开'?'coll-pub':'')+'">'+
-        '<td class="num">'+esc(r.id)+'</td>'+
-        '<td class="num">'+esc(r.src)+'</td>'+
-        '<td class="num">'+esc(r.book)+'</td>'+
-        '<td class="num">'+esc(r.juan)+'</td>'+
-        '<td class="num">'+esc(r.cat)+'</td>'+
-        '<td class="txt"><span class="t" style="max-width:240px">'+esc(r.siku||'—')+'</span></td>'+
-        '<td class="txt"><span class="t" style="max-width:240px">'+esc(r.wiki||'—')+'</span></td>'+
-        '<td class="txt"><span class="t" style="max-width:260px">'+esc(r.ctx||'—')+'</span></td>'+
-        '<td class="txt"><span class="t" style="max-width:200px">'+esc(r.srcnote||'—')+'</span></td>'+
+      var u = units[i];
+      if(!u.group){ parts.push(collRowHtml(u.single, u.single.src==='公开' ? 'coll-pub' : '')); continue; }
+      var open = !!CSTAT.expanded[u.key];
+      var first = u.members[0];
+      parts.push('<tr class="coll-group" data-key="'+esc(u.key)+'">' +
+        '<td class="num">'+(open ? '▾ ' : '▸ ') + esc(first.id)+'</td>' +
+        '<td class="num">自动</td>' +
+        '<td class="num">'+esc(u.bookTxt)+'</td>' +
+        '<td class="num">'+esc(u.juanTxt)+'</td>' +
+        '<td class="num">'+esc(first.cat)+'</td>' +
+        '<td class="txt"><span class="t" style="max-width:240px">'+esc(first.siku||'—')+'</span></td>' +
+        '<td class="txt"><span class="t" style="max-width:240px">'+esc(first.wiki||'—')+'</span></td>' +
+        '<td class="txt"><span class="t" style="max-width:260px">共 '+u.members.length+' 条 · 出现 '+u.totalN+' 次'+(open ? '' : '（点击展开明细）')+'</span></td>' +
+        '<td class="txt"><span class="t" style="max-width:200px">'+(open ? '已展开' : '折叠 '+u.members.length+' 条')+'</span></td>' +
       '</tr>');
+      if(open){
+        u.members.forEach(function(m){ parts.push(collRowHtml(m, 'coll-child')); });
+      }
     }
     document.getElementById('cbColl').innerHTML = parts.join('');
-    document.getElementById('cCount').textContent = '共 ' + rows.length + ' 条';
+    document.querySelectorAll('#cbColl tr.coll-group').forEach(function(tr){
+      tr.onclick = function(){
+        var k = tr.getAttribute('data-key');
+        if(CSTAT.expanded[k]) delete CSTAT.expanded[k]; else CSTAT.expanded[k] = true;
+        drawColl();
+      };
+    });
+    document.getElementById('cCount').textContent = CSTAT.folded
+      ? ('共 ' + rows.length + ' 条 · 折叠为 ' + units.length + ' 组')
+      : ('共 ' + rows.length + ' 条');
     var pg = document.getElementById('cPager');
-    var html = '<button id="cFirst" '+(CSTAT.page<=1?'disabled':'')+'>« 首页</button>'+
-      '<button id="cPrev" '+(CSTAT.page<=1?'disabled':'')+'>‹ 上一页</button>'+
-      '<span class="info">第 '+CSTAT.page+' / '+pages+' 页 · 每页 '+CSTAT.size+' 条</span>'+
-      '<button id="cNext" '+(CSTAT.page>=pages?'disabled':'')+'>下一页 ›</button>'+
-      '<button id="cLast" '+(CSTAT.page>=pages?'disabled':'')+'>末页 »</button>'+
-      '<select id="cSize" style="background:#141a22;color:#e6edf3;border:1px solid #334155;border-radius:5px;padding:4px 8px">'+
+    var html = '<button id="cFirst" '+(CSTAT.page<=1?'disabled':'')+'>« 首页</button>' +
+      '<button id="cPrev" '+(CSTAT.page<=1?'disabled':'')+'>‹ 上一页</button>' +
+      '<span class="info">第 '+CSTAT.page+' / '+pages+' 页 · 每页 '+CSTAT.size+' '+(CSTAT.folded ? '组' : '条')+'</span>' +
+      '<button id="cNext" '+(CSTAT.page>=pages?'disabled':'')+'>下一页 ›</button>' +
+      '<button id="cLast" '+(CSTAT.page>=pages?'disabled':'')+'>末页 »</button>' +
+      '<select id="cSize" style="background:#141a22;color:#e6edf3;border:1px solid #334155;border-radius:5px;padding:4px 8px">' +
       [50,100,200,500].map(function(n){ return '<option value="'+n+'"'+(n===CSTAT.size?' selected':'')+'>'+n+' 条/页</option>'; }).join('')+'</select>';
     pg.innerHTML = html;
     function go(p){ CSTAT.page = p; drawColl(); window.scrollTo({top:0,behavior:'smooth'}); }
@@ -1129,12 +1191,13 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
     if(!document.getElementById('tblColl')) return;
     var books = BOOK_ORDER.filter(function(b){ return (COLL.auto||[]).some(function(e){ return e.book===b; }); });
     fillSelect(document.getElementById('cBook'), books);
-    document.getElementById('cBook').onchange = function(){ CSTAT.book = this.value; CSTAT.page = 1; drawColl(); };
-    document.getElementById('cCat').onchange = function(){ CSTAT.cat = this.value; CSTAT.page = 1; drawColl(); };
-    document.getElementById('cSrc').onchange = function(){ CSTAT.src = this.value; CSTAT.page = 1; drawColl(); };
-    document.getElementById('cq').oninput = function(){ CSTAT.q = this.value; CSTAT.page = 1; drawColl(); };
+    document.getElementById('cBook').onchange = function(){ CSTAT.book = this.value; CSTAT.page = 1; CSTAT.expanded = {}; drawColl(); };
+    document.getElementById('cCat').onchange = function(){ CSTAT.cat = this.value; CSTAT.page = 1; CSTAT.expanded = {}; drawColl(); };
+    document.getElementById('cSrc').onchange = function(){ CSTAT.src = this.value; CSTAT.page = 1; CSTAT.expanded = {}; drawColl(); };
+    document.getElementById('cq').oninput = function(){ CSTAT.q = this.value; CSTAT.page = 1; CSTAT.expanded = {}; drawColl(); };
     document.getElementById('cReset').onclick = function(){
-      CSTAT.q=''; CSTAT.book=''; CSTAT.cat='key'; CSTAT.src='all'; CSTAT.page=1; CSTAT.sort={k:'id',dir:'asc'};
+      CSTAT.q=''; CSTAT.book=''; CSTAT.cat='key'; CSTAT.src='all'; CSTAT.page=1; CSTAT.sort={k:'id',dir:'asc'}; CSTAT.expanded={};
+      CSTAT.folded = true; document.getElementById('cFold').textContent = '折叠同字替换：开';
       document.getElementById('cq').value=''; document.getElementById('cBook').value='';
       document.getElementById('cCat').value='key'; document.getElementById('cSrc').value='all';
       drawColl();
@@ -1149,6 +1212,11 @@ th:hover .sortico.desc i.down{border-top-color:var(--accent)}
         drawColl();
       };
     });
+    document.getElementById('cFold').onclick = function(){
+      CSTAT.folded = !CSTAT.folded; CSTAT.page = 1; CSTAT.expanded = {};
+      this.textContent = '折叠同字替换：' + (CSTAT.folded ? '开' : '关');
+      drawColl();
+    };
     drawColl();
   })();
 
