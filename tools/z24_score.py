@@ -17,7 +17,7 @@
 import os, sys, csv, json, collections, math, bisect, re
 import ephem
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cal, ephem_tools as ET, z24, emperors
+import cal, ephem_tools as ET, z24, emperors, ephem_ext
 
 RAW = os.path.join(z24.OUT, 'records_raw.json')
 CAT = os.path.join(z24.DATA, 'catalog_solar.csv')
@@ -32,6 +32,8 @@ BYDAY = collections.defaultdict(list)
 CAT_L = []
 BYDAY_L = collections.defaultdict(list)
 EPHEM_TYPES = ('日食', '月食')
+# 非食类中可做星历复核的类型（五星/月犯星/五星聚/星见）；其余无可用星历
+EXT_TYPES = ('五星', '月犯星', '五星聚', '星见')
 
 # 北方边境都城（仅此三城可见时判为「边境报告」）
 BORDER_CITIES = {'大同', '上京', '会宁'}
@@ -554,7 +556,8 @@ def calc_phase(dom, to_next):
 BOOK_RANK = {b['key']: i for i, b in enumerate(z24.BOOKS)}
 KIND_RANK = {'本纪': 0, '表': 1, '世家': 2, '志': 3, '载记': 4}
 STATUS_PRIO = {'local': 0, 'same_day_invisible': 1, 'adjacent_visible': 2, 'adjacent': 3,
-               'repaired': 4, 'dated': 0, 'no_ephem': 1, 'ancient': 0, 'undated': 2, 'no_match': 5}
+               'repaired': 4, 'dated': 0, 'no_ephem': 1, 'ancient': 0, 'undated': 2, 'no_match': 5,
+               'ephem': 0, 'ephem_no': 1}
 _TOK_PLANETS = [('太白', ('太白',)), ('熒惑', ('熒惑', '荧惑')), ('歲星', ('歲星', '歳星', '岁星')),
                 ('填星', ('填星', '鎮星', '镇星')), ('辰星', ('辰星',))]
 _TOK_DIR = re.compile('東北|東南|西北|西南|東方|西方|南方|北方|東|西|南|北')
@@ -701,6 +704,11 @@ def main():
         else:
             loc = calendar_locate(r, code, lon)
             mode = 'cal'
+            if t in EXT_TYPES and loc and loc.get('witness'):
+                try:
+                    r['_ext'] = ephem_ext.check(r, loc['witness'][0], z24.CITIES[cap][0], lon)
+                except Exception:
+                    r['_ext'] = None
         r['_loc'] = loc
         r['_mode'] = mode
 
@@ -779,11 +787,22 @@ def main():
         r['corr_books'] = '、'.join(r.get('corr_books') or [])
 
         # ---- 状态归一：已配对 / 未配对（旧细分状态保留为 detail）；地点 place 仅食类已配对有值 ----
+        ext = r.pop('_ext', None)
         r['detail'] = r.get('status')
         if mode == 'ecl' and loc is not None:
             r['status'] = '已配对'
             r['place'], vis = place_of(loc['match']['row'], r.get('cap'))
             r['vis_cities'] = '、'.join(vis)
+        elif ext and ext.get('matched'):
+            r['status'] = '已配对'
+            r['detail'] = 'ephem'
+            r['place'] = None
+            r['vis_cities'] = ''
+        elif ext:
+            r['status'] = '未配对'
+            r['detail'] = 'ephem_no'
+            r['place'] = None
+            r['vis_cities'] = ''
         else:
             r['status'] = '未配对'
             r['place'] = None
@@ -810,7 +829,8 @@ def main():
                 if r.get('_gap') is not None:
                     r['dev_days'] = r.pop('_gap')      # 未配对：最近一次天食与候选日之差（可远超 ±1 天）
             else:
-                r['dev_days'] = None
+                # 非食类：星历复核的偏差（最佳星历日 − 候选日）；未检验则留空
+                r['dev_days'] = ext.get('dev') if ext else None
         else:
             r['ad_year'] = r.get('year')
             r['ad_month'] = None
@@ -863,7 +883,7 @@ def main():
     print('scored', len(out))
     print('obs_type:', collections.Counter(r.get('obs_type') for r in out))
     print('type x status:')
-    for t in ('日食', '月食', '彗星', '客星', '流星', '五星'):
+    for t in ('日食', '月食', '彗星', '客星', '流星', '五星', '月犯星', '五星聚', '星见'):
         sub = [r for r in out if r.get('obs_type') == t]
         if sub:
             print('  %-3s n=%4d status=%s detail=%s' % (

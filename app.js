@@ -8,7 +8,8 @@
   var DETAIL_CN = {
     local:'都城可见', same_day_invisible:'同日有食·都城不可见', adjacent_visible:'邻日有食·可见',
     adjacent:'邻日有食', repaired:'天象反推校正', no_match:'无对应天象', undated:'无法定年',
-    dated:'历日可定·无星历比对', no_ephem:'无星历可比·仅纪年', ancient:'上古·待推算'
+    dated:'历日可定·无星历比对', no_ephem:'无星历可比·仅纪年', ancient:'上古·待推算',
+    ephem:'星历复核通过', ephem_no:'星历复核未通过'
   };
   var PLACE_ORDER = ['都城可见', '边境报告', '某城报告', '多地可见', '都城不可见'];
   var TYPE_ORDER = ['日食','月食','彗星','客星','流星','五星','五星聚','月犯星','日变','月变','妖星','天变','瑞星','星见','中星'];
@@ -159,6 +160,8 @@
       [dCount('no_match'), '无对应天象', 'detail · 日/月食', '#8b98a8'],
       [dCount('repaired'), '天象反推校正', 'detail · ±3~10 年强匹配', '#e3b341'],
       [dCount('dated'), '历日可定', 'detail · 无星历类干支日定到具体日期', '#56d4dd'],
+      [dCount('ephem'), '星历复核通过', 'detail · 非食类星历检验命中', '#3fb950'],
+      [dCount('ephem_no'), '星历复核未通过', 'detail · 非食类星历检验未命中', '#f85149'],
       [dCount('no_ephem'), '无星历可比', 'detail · 仅年号纪年', '#bc8cff'],
       [dCount('undated'), '无法定年', 'detail · 卷首/追述无年号', '#6e7681'],
       [dCount('ancient'), '上古·待推算', 'detail · 公元纪年留空', '#d2a8ff'],
