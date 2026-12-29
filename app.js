@@ -23,11 +23,11 @@
   var TYPE_ORDER = ['日食','月食','彗星','客星','流星','五星','五星聚','月犯星','日变','月变','妖星','天变','瑞星','星见','中星'];
   var BOOK_ORDER = ['史记','汉书','后汉书','三国志','晋书','宋书','南齐书','梁书','陈书','魏书','北齐书','周书','隋书','南史','北史','旧唐书','新唐书','旧五代史','新五代史','宋史','辽史','金史','元史','明史'];
   // 朝代按时间从早到晚（上古/夏/春秋/战国/秦…；并列政权按立国先后：北魏386→刘宋420…；辽916→宋960→金1115）
-  var DYN_ORDER = ['上古','夏','春秋','战国','秦','西汉','新','更始','东汉','曹魏','蜀汉','孙吴','西晋','东晋','北魏','刘宋','南齐','南梁','东魏','西魏','北齐','南陈','北周','隋','唐','武周','后梁','后唐','后晋','后汉','后周','辽','宋','金','元','明'];
+  var DYN_ORDER = ['上古','夏','商','周','春秋','战国','秦','西汉','新','更始','东汉','曹魏','蜀汉','孙吴','西晋','东晋','北魏','刘宋','南齐','南梁','东魏','西魏','北齐','南陈','北周','隋','唐','武周','后梁','后唐','后晋','后汉','后周','辽','宋','金','元','明'];
   var CN = ['零','一','二','三','四','五','六','七','八','九','十'];
 
   function esc(s){ if(s===null||s===undefined) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  function fmtYear(y){ if(y===null||y===undefined||y==='') return '—'; return y<=0 ? (1-y)+' BC' : ''+y; }
+  function fmtYear(y){ if(y===null||y===undefined||y==='') return '—'; return y<=0 ? '公元前'+(1-y)+'年' : ''+y; }
   function eraCn(r){ if(!r.era) return '—'; var y=r.era_year; if(!y) return r.era; var s=(y===1?'元':(y<=10?CN[y]:(y<20?'十'+CN[y-10]:(y%10===0?CN[Math.floor(y/10)]+'十':CN[Math.floor(y/10)]+'十'+CN[y%10])))); return r.era+s+'年'; }
   function monthCn(m){ if(!m) return ''; var s=(m===1?'正':(m===11?'冬':(m===12?'十二':CN[m]))); return s+'月'; }
   function visTxt(v){ return v ? '可见' : '不可见'; }
@@ -933,7 +933,7 @@
   var EV_IDX = (typeof window.__EVENTS_INDEX__ !== 'undefined') ? window.__EVENTS_INDEX__ : null;
   var EV_CACHE = {};      // shard id -> 解码后的行数组
   var EV_LOADING = {};    // shard id -> true
-  var EV_DYN_LABEL = { SHANGGU:'上古', XIA:'夏', CHUNQIU:'春秋', ZHANGUO:'战国', QIN:'秦',
+  var EV_DYN_LABEL = { SHANGGU:'上古', XIA:'夏', SHANG:'商', ZHOU:'周', CHUNQIU:'春秋', ZHANGUO:'战国', QIN:'秦',
     XI_HAN:'西汉', XIN:'新', GENG_SH:'更始', DONG_HAN:'东汉',
     SAN_GUO_WEI:'曹魏', SAN_GUO_SHU:'蜀汉', SAN_GUO_WU:'孙吴', XI_JIN:'西晋',
     DONG_JIN:'东晋', LIU_SONG:'刘宋', NAN_QI:'南齐', NAN_LIANG:'南梁', CHEN:'南陈',
@@ -942,12 +942,14 @@
     HOU_JIN:'后晋', HOU_HAN:'后汉', HOU_ZHOU:'后周', SONG:'宋', LIAO:'辽',
     JIN_DYNASTY:'金', XI_XIA:'西夏', YUAN:'元', MING:'明' };
   // 史书 -> 所属分片（与 tools/z24_events.py 的 SHARDS 对应）
-  var BOOK_SHARDS = { '史记':['early','zhanguo','xihan'], '汉书':['xihan'], '后汉书':['donghan'],
+  var BOOK_SHARDS = { '史记':['early','zhanguo','xihan','antiquity'], '汉书':['xihan'], '后汉书':['donghan','antiquity'],
     '三国志':['sanguo'], '晋书':['xijin','nanchang'], '宋书':['nanchang'], '南齐书':['nanchang'],
     '梁书':['nanchang'], '陈书':['nanchang'], '魏书':['beichao'], '北齐书':['beichao'],
     '周书':['beichao'], '隋书':['sui'], '南史':['nanchang'], '北史':['beichao'],
     '旧唐书':['tang'], '新唐书':['tang'], '旧五代史':['wudai'], '新五代史':['wudai'],
-    '宋史':['song'], '辽史':['liaojin'], '金史':['liaojin'], '元史':['yuan'], '明史':['ming'] };
+    '宋史':['song'], '辽史':['liaojin'], '金史':['liaojin'], '元史':['yuan'], '明史':['ming'],
+    '竹书纪年':['antiquity'], '帝王世纪':['antiquity'], '云笈七签':['antiquity'], '路史':['antiquity'],
+    '吕氏春秋':['antiquity'], '年表(t.xlsx)':['antiquity'], '帝王列表.md':['antiquity'], '黄帝纪年.md':['antiquity'] };
   var EV = { q:'', book:'', dyn:'', cat:'', prec:'', corrOnly:false, conflictOnly:false,
              yMin:'', yMax:'', sort:'year', page:1, size:50, view:[], inited:false };
 
@@ -955,7 +957,13 @@
     return { id:t[0], book:t[1], juan:t[2], dyn:t[3], era:t[4], era_year:t[5], year:t[6],
              month:t[7], leap:!!t[8], gz:t[9], precision:t[10], cat:t[11], date_text:t[12],
              text:t[13], corr:(t[14] ? t[14].split(',') : []), ev_key:t[15], conflict:!!t[16],
-             emperor:t[17], pb:t[18] };
+             emperor:t[17], pb:t[18], hz:(t.length > 19 ? t[19] : null), gzfull:(t.length > 20 ? t[20] : null) };
+  }
+  function fmtHz(hz){
+    if (hz === null || hz === undefined) return '—';
+    if (hz === 1) return '元年';
+    if (hz > 1) return hz + '年';
+    return '前' + (-hz) + '年';
   }
   function evLoadShard(sid, cb){
     if (EV_CACHE[sid]) { cb && cb(); return; }
@@ -1015,7 +1023,7 @@
       if (EV.conflictOnly && !r.conflict) return false;
       if (yMin !== null && !isNaN(yMin) && (r.year === null || r.year < yMin)) return false;
       if (yMax !== null && !isNaN(yMax) && (r.year === null || r.year > yMax)) return false;
-      if (q && (r.text + ' ' + (r.era || '') + ' ' + (r.emperor || '') + ' ' + r.book + ' ' + (r.gz || '') + ' ' + r.date_text).toLowerCase().indexOf(q) < 0) return false;
+      if (q && (r.text + ' ' + (r.era || '') + ' ' + (r.emperor || '') + ' ' + r.book + ' ' + (r.gz || '') + ' ' + (r.gzfull || '') + ' ' + r.date_text).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
     out.sort(function(a, b){
@@ -1038,7 +1046,7 @@
     pool.forEach(function(r){ if (r.ev_key) evKeys[r.ev_key] = 1; });
     var dated = pool.filter(function(r){ return r.year !== null; }).length;
     document.getElementById('kpis').innerHTML = kpiCards([
-      [EV_IDX.total.toLocaleString(), '事件总条数', '全部 16 分片'],
+      [EV_IDX.total.toLocaleString(), '事件总条数', '全部 ' + EV_IDX.shards.length + ' 分片'],
       [pool.length.toLocaleString(), '已载入事件', '已载 ' + Object.keys(EV_CACHE).length + ' / ' + EV_IDX.shards.length + ' 分片'],
       [view.length.toLocaleString(), '当前筛选', ''],
       [corrN.toLocaleString(), '互证记录', Object.keys(evKeys).length.toLocaleString() + ' 个互证组'],
@@ -1067,8 +1075,10 @@
       parts.push('<tr>' +
         '<td class="num">' + esc(r.id) + '</td>' +
         '<td class="num">' + esc(fmtYear(r.year)) + '</td>' +
+        '<td class="num">' + esc(fmtHz(r.hz)) + '</td>' +
+        '<td class="ev-date">' + esc(r.gzfull || '—') + '</td>' +
         '<td class="ev-date">' + esc(evDateCn(r)) + '</td>' +
-        '<td class="num">' + esc(r.book) + '·卷' + r.juan + '</td>' +
+        '<td class="num">' + esc(r.book) + (r.juan ? '·卷' + r.juan : '') + '</td>' +
         '<td>' + esc(EV_DYN_LABEL[r.dyn] || r.dyn || '—') + '</td>' +
         '<td>' + esc(r.emperor || '—') + '</td>' +
         '<td class="ev-cat">' + esc(r.cat) + '</td>' +
@@ -1078,7 +1088,7 @@
         '<td>' + (flags.length ? flags.join(' ') : '<span class="muted">—</span>') + '</td>' +
       '</tr>');
     }
-    document.getElementById('evBody').innerHTML = parts.join('') || '<tr><td colspan="11" class="ev-loading">无符合条件的记录（或分片尚未加载）。</td></tr>';
+    document.getElementById('evBody').innerHTML = parts.join('') || '<tr><td colspan="13" class="ev-loading">无符合条件的记录（或分片尚未加载）。</td></tr>';
     document.getElementById('eCount').textContent =
       '共 ' + rows.length.toLocaleString() + ' 条 · 已载分片 ' + Object.keys(EV_CACHE).length + ' / ' + EV_IDX.shards.length;
     var pg = document.getElementById('ePager');

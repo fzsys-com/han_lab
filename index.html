@@ -126,7 +126,7 @@
   <!-- ================= 历史事件 ================= -->
   <section id="tab-events" hidden>
     <div class="panel">
-      <h3>历史事件 <span class="muted" style="font-weight:400;font-size:12px">（二十四史本纪／世家／表中的带时间记载；按朝代分片懒加载，首屏不全量下载）</span></h3>
+      <h3>历史事件 <span class="muted" style="font-weight:400;font-size:12px">（二十四史本纪／世家／表中的带时间记载，按朝代分片懒加载；另含上古·三皇五帝·夏商周 129 条，纪年据 t.xlsx 年表与《黄帝纪年》算法考订，黄帝纪年/干支两列见上）</span></h3>
       <p class="muted" style="font-size:12.5px;line-height:1.8;margin:0 0 8px">
         抽取口径：只取纪传体编年骨架（本纪、世家、表），以年号状态机定纪年，每个日期锚点（年号／年数／月份）起一段事件，保留原文。
         <b>互证</b>：同日期（年+月+干支日，或年+月）且文本 2-gram 相似度达阈值的跨书记载合并为互证组，各书保留独立行、互指来源书目。
@@ -143,6 +143,10 @@
           <option value="年月日">年月日</option>
           <option value="年月">年月</option>
           <option value="年">年</option>
+          <option value="年（链算）">年（链算）</option>
+          <option value="年（传说）">年（传说）</option>
+          <option value="年（一说）">年（一说）</option>
+          <option value="年月日（一说）">年月日（一说）</option>
         </select>
         <label class="chk"><input type="checkbox" id="eCorrOnly"> 仅互证</label>
         <label class="chk"><input type="checkbox" id="eConflictOnly"> 仅时间冲突</label>
@@ -164,6 +168,8 @@
           <thead><tr>
             <th>编号</th>
             <th>公元年</th>
+            <th>黄帝纪年</th>
+            <th>干支（年月日）</th>
             <th>年月日（纪年）</th>
             <th>史书·卷</th>
             <th>朝代</th>
