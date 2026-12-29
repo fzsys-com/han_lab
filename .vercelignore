@@ -1,0 +1,11 @@
+# Vercel 静态部署：运行时只需 index.html / styles.css / app.js 与 data/output/*.js
+# （<script> 全局变量加载），下列均为本地中间产物或重复副本，不上传。
+.venv/
+data/sources/
+data/yongle_work/
+__pycache__/
+*.pyc
+# data/output/*.json 与 collation.csv 是 .js/.csv 的重复副本，前端不加载；
+# 仅保留被下载链接引用的 data/output/records_scored.csv
+data/output/*.json
+data/output/collation.csv
