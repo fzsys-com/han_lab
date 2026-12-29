@@ -261,6 +261,13 @@ for _r in ROWS:
     elif _r[17] == '大禹' and _r[12] == '大禹即位':
         _r[13] += '【gap：大禹即位有两口径——传说约前%d年（自黄帝前4414锚正推）与反推前%d年（自周赧王前256锚反推），相差%d年，此即后续逐步修正的工作空间】' % (-LEGEND_YU, -x_ia[0], x_ia[0] - LEGEND_YU)
 
+# 帝王列简化：上古(SHANGGU)行去掉括号别名（「主名（别名）」→「主名」），适配窄单元格。
+# 别名在事件列/描述字段中仍完整保留，帝王列仅余主名。
+# 仅处理上古链（五帝+炎帝，均为「主名（别名）」格式）；商周「谥号（别名）子名」格式不同、砍括号会丢子名，不在此列。
+for _r in ROWS:
+    if _r[3] == 'SHANGGU' and _r[17] and '（' in _r[17]:
+        _r[17] = _r[17].split('（')[0].strip()
+
 # 按书写年正序排序（None年置后，稳定排序保留同年插入顺序），重编号
 ROWS.sort(key=lambda r: (r[6] is None, r[6] if r[6] is not None else 0))
 for _i, _r in enumerate(ROWS):
