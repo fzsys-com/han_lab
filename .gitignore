@@ -30,3 +30,4 @@ _check.js
 # 流水线产物 data/output/、data/catalog_*.csv、data/eras.json 已提交，可直接启动 WebUI。
 data/sources/
 data/yongle_work/
+.vercel
