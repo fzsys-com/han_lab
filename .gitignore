@@ -31,3 +31,5 @@ _check.js
 data/sources/
 data/yongle_work/
 .vercel
+# 历史事件的冗余归档（前端只用 data/output/events/*.js 分片 + events_index.js）
+data/output/events.json

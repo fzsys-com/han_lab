@@ -147,7 +147,7 @@
   }
 
   function renderKpis(rows){
-    if(CUR_TAB === 'collation') return;   // 勘误 tab 由 renderCollKpis 接管
+    if(CUR_TAB === 'collation' || CUR_TAB === 'events') return;   // 勘误/历史事件 tab 由各自 KPI 接管
     var n = rows.length;
     var paired = rows.filter(function(r){ return r.status==='已配对'; }).length;
     var unpaired = rows.filter(function(r){ return r.status==='未配对'; }).length;
@@ -929,15 +929,243 @@
     drawColl();
   })();
 
+  // ---------------- 历史事件（按朝代分片懒加载） ----------------
+  var EV_IDX = (typeof window.__EVENTS_INDEX__ !== 'undefined') ? window.__EVENTS_INDEX__ : null;
+  var EV_CACHE = {};      // shard id -> 解码后的行数组
+  var EV_LOADING = {};    // shard id -> true
+  var EV_DYN_LABEL = { SHANGGU:'上古', XIA:'夏', CHUNQIU:'春秋', ZHANGUO:'战国', QIN:'秦',
+    XI_HAN:'西汉', XIN:'新', GENG_SH:'更始', DONG_HAN:'东汉',
+    SAN_GUO_WEI:'曹魏', SAN_GUO_SHU:'蜀汉', SAN_GUO_WU:'孙吴', XI_JIN:'西晋',
+    DONG_JIN:'东晋', LIU_SONG:'刘宋', NAN_QI:'南齐', NAN_LIANG:'南梁', CHEN:'南陈',
+    BEI_WEI:'北魏', DONG_WEI:'东魏', BEI_QI:'北齐', XI_WEI:'西魏', BEI_ZHOU:'北周',
+    SUI:'隋', TANG:'唐', WU_ZHOU:'武周', HOU_LIANG:'后梁', HOU_TANG:'后唐',
+    HOU_JIN:'后晋', HOU_HAN:'后汉', HOU_ZHOU:'后周', SONG:'宋', LIAO:'辽',
+    JIN_DYNASTY:'金', XI_XIA:'西夏', YUAN:'元', MING:'明' };
+  // 史书 -> 所属分片（与 tools/z24_events.py 的 SHARDS 对应）
+  var BOOK_SHARDS = { '史记':['early','zhanguo','xihan'], '汉书':['xihan'], '后汉书':['donghan'],
+    '三国志':['sanguo'], '晋书':['xijin','nanchang'], '宋书':['nanchang'], '南齐书':['nanchang'],
+    '梁书':['nanchang'], '陈书':['nanchang'], '魏书':['beichao'], '北齐书':['beichao'],
+    '周书':['beichao'], '隋书':['sui'], '南史':['nanchang'], '北史':['beichao'],
+    '旧唐书':['tang'], '新唐书':['tang'], '旧五代史':['wudai'], '新五代史':['wudai'],
+    '宋史':['song'], '辽史':['liaojin'], '金史':['liaojin'], '元史':['yuan'], '明史':['ming'] };
+  var EV = { q:'', book:'', dyn:'', cat:'', prec:'', corrOnly:false, conflictOnly:false,
+             yMin:'', yMax:'', sort:'year', page:1, size:50, view:[], inited:false };
+
+  function evDecode(t){
+    return { id:t[0], book:t[1], juan:t[2], dyn:t[3], era:t[4], era_year:t[5], year:t[6],
+             month:t[7], leap:!!t[8], gz:t[9], precision:t[10], cat:t[11], date_text:t[12],
+             text:t[13], corr:(t[14] ? t[14].split(',') : []), ev_key:t[15], conflict:!!t[16],
+             emperor:t[17], pb:t[18] };
+  }
+  function evLoadShard(sid, cb){
+    if (EV_CACHE[sid]) { cb && cb(); return; }
+    if (EV_LOADING[sid]) { EV_LOADING[sid+'_wait'] = (EV_LOADING[sid+'_wait'] || []).concat(cb || []); return; }
+    EV_LOADING[sid] = true;
+    var sh = EV_IDX.shards.filter(function(s){ return s.id === sid; })[0];
+    var sc = document.createElement('script');
+    sc.src = 'data/output/' + sh.file;
+    sc.onload = function(){
+      var raw = window['__EVENTS_' + sid.toUpperCase() + '__'] || [];
+      EV_CACHE[sid] = raw.map(evDecode);
+      delete EV_LOADING[sid];
+      var waits = EV_LOADING[sid+'_wait'] || []; delete EV_LOADING[sid+'_wait'];
+      waits.concat(cb || []).forEach(function(f){ f && f(); });
+    };
+    sc.onerror = function(){ delete EV_LOADING[sid]; cb && cb(); };
+    document.head.appendChild(sc);
+  }
+  function evRequiredShards(){
+    if (EV.dyn && EV_IDX.shards.some(function(s){ return s.dyns && s.dyns.indexOf(EV.dyn) >= 0; }))
+      return EV_IDX.shards.filter(function(s){ return s.dyns && s.dyns.indexOf(EV.dyn) >= 0; }).map(function(s){ return s.id; });
+    if (EV.book && BOOK_SHARDS[EV.book]) return BOOK_SHARDS[EV.book];
+    return EV_IDX.shards.map(function(s){ return s.id; });
+  }
+  function evEnsureAndDraw(done){
+    var need = evRequiredShards().filter(function(id){ return !EV_CACHE[id]; });
+    var countEl = document.getElementById('eCount');
+    if (need.length) {
+      countEl.textContent = '分片加载中… 已载入 ' + Object.keys(EV_CACHE).length + ' / ' + EV_IDX.shards.length;
+      var pending = need.length;
+      need.forEach(function(id){ evLoadShard(id, function(){ if(--pending <= 0) drawEvents(); }); });
+    } else {
+      drawEvents();
+    }
+    if (done) done();
+  }
+  function evDateCn(r){
+    var parts = [];
+    if (r.era) parts.push(eraCn({era:r.era, era_year:r.era_year}));
+    if (r.leap && r.month) parts.push('闰');
+    if (r.month) parts.push(monthCn(r.month));
+    if (r.gz) parts.push(r.gz + '日');
+    return parts.join(' ') || '—';
+  }
+  function evFilter(){
+    var q = EV.q.trim().toLowerCase();
+    var yMin = EV.yMin === '' ? null : parseInt(EV.yMin, 10);
+    var yMax = EV.yMax === '' ? null : parseInt(EV.yMax, 10);
+    var pool = [];
+    evRequiredShards().forEach(function(id){ if (EV_CACHE[id]) pool = pool.concat(EV_CACHE[id]); });
+    var out = pool.filter(function(r){
+      if (EV.dyn && r.dyn !== EV.dyn) return false;
+      if (EV.book && r.book !== EV.book) return false;
+      if (EV.cat && r.cat !== EV.cat) return false;
+      if (EV.prec && r.precision !== EV.prec) return false;
+      if (EV.corrOnly && !r.corr.length) return false;
+      if (EV.conflictOnly && !r.conflict) return false;
+      if (yMin !== null && !isNaN(yMin) && (r.year === null || r.year < yMin)) return false;
+      if (yMax !== null && !isNaN(yMax) && (r.year === null || r.year > yMax)) return false;
+      if (q && (r.text + ' ' + (r.era || '') + ' ' + (r.emperor || '') + ' ' + r.book + ' ' + (r.gz || '') + ' ' + r.date_text).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    out.sort(function(a, b){
+      var ka, kb;
+      if (EV.sort === 'year' || EV.sort === 'year_d') {
+        ka = a.year === null ? Infinity : a.year; kb = b.year === null ? Infinity : b.year;
+        if (ka !== kb) return EV.sort === 'year' ? ka - kb : kb - ka;
+      } else if (EV.sort === 'book') {
+        ka = BOOK_ORDER.indexOf(a.book) * 100000 + (a.juan || 0); kb = BOOK_ORDER.indexOf(b.book) * 100000 + (b.juan || 0);
+        if (ka !== kb) return ka - kb;
+      }
+      return a.id < b.id ? -1 : 1;
+    });
+    return out;
+  }
+  function renderEvKpis(pool, view){
+    if (CUR_TAB !== 'events') return;
+    var corrN = pool.filter(function(r){ return r.corr.length; }).length;
+    var evKeys = {};
+    pool.forEach(function(r){ if (r.ev_key) evKeys[r.ev_key] = 1; });
+    var dated = pool.filter(function(r){ return r.year !== null; }).length;
+    document.getElementById('kpis').innerHTML = kpiCards([
+      [EV_IDX.total.toLocaleString(), '事件总条数', '全部 16 分片'],
+      [pool.length.toLocaleString(), '已载入事件', '已载 ' + Object.keys(EV_CACHE).length + ' / ' + EV_IDX.shards.length + ' 分片'],
+      [view.length.toLocaleString(), '当前筛选', ''],
+      [corrN.toLocaleString(), '互证记录', Object.keys(evKeys).length.toLocaleString() + ' 个互证组'],
+      [pool.filter(function(r){ return r.conflict; }).length.toLocaleString(), '时间冲突记录', '独立成行待考'],
+      [pool.length ? Math.round(dated * 100 / pool.length) + '%' : '—', '已定公元年率', dated.toLocaleString() + ' / ' + pool.length.toLocaleString()],
+      [new Set(pool.map(function(r){ return r.book; })).size, '覆盖史书', ''],
+      [new Set(pool.map(function(r){ return r.cat; })).size, '事件类型', ''],
+    ]);
+  }
+  function drawEvents(){
+    if (!EV_IDX) return;
+    var rows = evFilter();
+    EV.view = rows;
+    var pool = [];
+    evRequiredShards().forEach(function(id){ if (EV_CACHE[id]) pool = pool.concat(EV_CACHE[id]); });
+    renderEvKpis(pool, rows);
+    var pages = Math.max(1, Math.ceil(rows.length / EV.size));
+    if (EV.page > pages) EV.page = pages;
+    var start = (EV.page - 1) * EV.size, end = Math.min(start + EV.size, rows.length);
+    var parts = [];
+    for (var i = start; i < end; i++) {
+      var r = rows[i];
+      var flags = [];
+      if (r.conflict) flags.push('<span class="ev-conf">⚠ 时间冲突</span>');
+      if (r.corr.length) flags.push('<span class="ev-corr">互证：' + esc(r.corr.join('、')) + '</span>');
+      parts.push('<tr>' +
+        '<td class="num">' + esc(r.id) + '</td>' +
+        '<td class="num">' + esc(fmtYear(r.year)) + '</td>' +
+        '<td class="ev-date">' + esc(evDateCn(r)) + '</td>' +
+        '<td class="num">' + esc(r.book) + '·卷' + r.juan + '</td>' +
+        '<td>' + esc(EV_DYN_LABEL[r.dyn] || r.dyn || '—') + '</td>' +
+        '<td>' + esc(r.emperor || '—') + '</td>' +
+        '<td class="ev-cat">' + esc(r.cat) + '</td>' +
+        '<td class="ev-date">' + esc(r.date_text || '—') + '</td>' +
+        '<td class="ev-text"><span class="t" title="' + esc(r.text) + '">' + esc(r.text) + '</span></td>' +
+        '<td>' + (r.corr.length ? '<span class="ev-corr">' + esc(r.corr.map(function(b){ return '《' + b + '》'; }).join(' ')) + '</span>' : '<span class="muted">—</span>') + '</td>' +
+        '<td>' + (flags.length ? flags.join(' ') : '<span class="muted">—</span>') + '</td>' +
+      '</tr>');
+    }
+    document.getElementById('evBody').innerHTML = parts.join('') || '<tr><td colspan="11" class="ev-loading">无符合条件的记录（或分片尚未加载）。</td></tr>';
+    document.getElementById('eCount').textContent =
+      '共 ' + rows.length.toLocaleString() + ' 条 · 已载分片 ' + Object.keys(EV_CACHE).length + ' / ' + EV_IDX.shards.length;
+    var pg = document.getElementById('ePager');
+    var html = '<button id="eFirst" ' + (EV.page <= 1 ? 'disabled' : '') + '>« 首页</button>' +
+      '<button id="ePrev" ' + (EV.page <= 1 ? 'disabled' : '') + '>‹ 上一页</button>' +
+      '<span class="info">第 ' + EV.page + ' / ' + pages + ' 页 · 每页 ' + EV.size + ' 条</span>' +
+      '<button id="eNext" ' + (EV.page >= pages ? 'disabled' : '') + '>下一页 ›</button>' +
+      '<button id="eLast" ' + (EV.page >= pages ? 'disabled' : '') + '>末页 »</button>' +
+      '<select id="eSize" style="background:var(--panel);color:var(--fg);border:1px solid var(--line2);border-radius:5px;padding:4px 8px">' +
+      [50, 100, 200].map(function(n){ return '<option value="' + n + '"' + (n === EV.size ? ' selected' : '') + '>' + n + ' 条/页</option>'; }).join('') + '</select>';
+    pg.innerHTML = html;
+    function go(p){ EV.page = p; drawEvents(); }
+    document.getElementById('eFirst').onclick = function(){ go(1); };
+    document.getElementById('ePrev').onclick = function(){ go(Math.max(1, EV.page - 1)); };
+    document.getElementById('eNext').onclick = function(){ go(Math.min(pages, EV.page + 1)); };
+    document.getElementById('eLast').onclick = function(){ go(pages); };
+    document.getElementById('eSize').onchange = function(){ EV.size = parseInt(this.value, 10); EV.page = 1; drawEvents(); };
+  }
+  function initEvents(){
+    if (EV.inited) { evEnsureAndDraw(); return; }
+    EV.inited = true;
+    if (!EV_IDX) return;
+    fillSelect(document.getElementById('eBook'), EV_IDX.books || BOOK_ORDER);
+    fillSelect(document.getElementById('eDyn'), (EV_IDX.dyns || []).slice().sort(function(a, b){
+      return DYN_ORDER.indexOf(EV_DYN_LABEL[a] || '') - DYN_ORDER.indexOf(EV_DYN_LABEL[b] || '');
+    }), function(d){ return EV_DYN_LABEL[d] || d; });
+    fillSelect(document.getElementById('eCat'), EV_IDX.cats || []);
+    document.getElementById('eq').addEventListener('input', function(){ EV.q = this.value; EV.page = 1; evEnsureAndDraw(); });
+    document.getElementById('eBook').addEventListener('change', function(){ EV.book = this.value; EV.page = 1; evEnsureAndDraw(); });
+    document.getElementById('eDyn').addEventListener('change', function(){ EV.dyn = this.value; EV.page = 1; evEnsureAndDraw(); });
+    document.getElementById('eCat').addEventListener('change', function(){ EV.cat = this.value; EV.page = 1; evEnsureAndDraw(); });
+    document.getElementById('ePrec').addEventListener('change', function(){ EV.prec = this.value; EV.page = 1; evEnsureAndDraw(); });
+    document.getElementById('eCorrOnly').addEventListener('change', function(){ EV.corrOnly = this.checked; EV.page = 1; evEnsureAndDraw(); });
+    document.getElementById('eConflictOnly').addEventListener('change', function(){ EV.conflictOnly = this.checked; EV.page = 1; evEnsureAndDraw(); });
+    document.getElementById('eYMin').addEventListener('change', function(){ EV.yMin = this.value; EV.page = 1; evEnsureAndDraw(); });
+    document.getElementById('eYMax').addEventListener('change', function(){ EV.yMax = this.value; EV.page = 1; evEnsureAndDraw(); });
+    document.getElementById('eSort').addEventListener('change', function(){ EV.sort = this.value; EV.page = 1; evEnsureAndDraw(); });
+    document.getElementById('eReset').onclick = function(){
+      EV.q = ''; EV.book = ''; EV.dyn = ''; EV.cat = ''; EV.prec = ''; EV.corrOnly = false;
+      EV.conflictOnly = false; EV.yMin = ''; EV.yMax = ''; EV.sort = 'year'; EV.page = 1;
+      ['eq', 'eBook', 'eDyn', 'eCat', 'ePrec', 'eYMin', 'eYMax', 'eSort'].forEach(function(id){ document.getElementById(id).value = ''; });
+      document.getElementById('eSort').value = 'year';
+      document.getElementById('eCorrOnly').checked = false;
+      document.getElementById('eConflictOnly').checked = false;
+      evEnsureAndDraw();
+    };
+    document.getElementById('eLoadAll').onclick = function(){ EV.book = ''; EV.dyn = ''; document.getElementById('eBook').value = ''; document.getElementById('eDyn').value = ''; EV.page = 1; evEnsureAndDraw(); };
+    evEnsureAndDraw();
+  }
+
+  // 右上角：日夜切换 + 三挡字号
+  (function initTopctl(){
+    var btn = document.getElementById('themeBtn');
+    var fsBtns = Array.prototype.slice.call(document.querySelectorAll('.fsbtn'));
+    function sync(){
+      var light = document.documentElement.dataset.theme === 'light';
+      btn.textContent = light ? '☀️ 日' : '🌙 夜';
+      var cur = document.documentElement.dataset.fontSize || 'm';
+      fsBtns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-fs') === cur); });
+    }
+    btn.onclick = function(){
+      var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      if (next === 'dark') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = 'light';
+      try { localStorage.setItem('hanlab-theme', next); } catch (e) {}
+      sync();
+    };
+    fsBtns.forEach(function(b){
+      b.onclick = function(){
+        var fs = b.getAttribute('data-fs');
+        if (fs === 'm') delete document.documentElement.dataset.fontSize; else document.documentElement.dataset.fontSize = fs;
+        try { localStorage.setItem('hanlab-font', fs); } catch (e) {}
+        sync();
+      };
+    });
+    sync();
+  })();
+
   // tabs
   document.querySelectorAll('#tabs button').forEach(function(b){
     b.onclick = function(){
       document.querySelectorAll('#tabs button').forEach(function(x){ x.classList.remove('on'); });
       b.classList.add('on');
-      ['table','stats','collation','about'].forEach(function(t){ document.getElementById('tab-'+t).hidden = (t!==b.getAttribute('data-tab')); });
+      ['table','stats','events','collation','about'].forEach(function(t){ document.getElementById('tab-'+t).hidden = (t!==b.getAttribute('data-tab')); });
       CUR_TAB = b.getAttribute('data-tab');
       if(CUR_TAB === 'about'){ showKpis(false); }
       else if(CUR_TAB === 'collation'){ showKpis(true); drawColl(); }
+      else if(CUR_TAB === 'events'){ showKpis(true); initEvents(); }
       else { showKpis(true); renderKpis(view); if(CUR_TAB === 'stats') renderStats(); }
     };
   });
@@ -958,7 +1186,7 @@
     for (var i = 0; i < view.length; i++) if (view[i].id === hashTab) { idx = i; break; }
     if (idx >= 0) { state.page = Math.floor(idx / state.size) + 1; state.open = hashTab; renderTable(); }
   }
-  if (hashTab === 'stats' || hashTab === 'about' || hashTab === 'collation') {
+  if (hashTab === 'stats' || hashTab === 'about' || hashTab === 'collation' || hashTab === 'events') {
     var tb = document.querySelector('#tabs button[data-tab="' + hashTab + '"]');
     if (tb) tb.click();
   }

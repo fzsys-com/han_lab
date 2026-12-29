@@ -4,10 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>历史与历法研究工具 · 二十四史天象大表与四库全书勘误</title>
+<script>
+  // 首屏前应用持久化的主题/字号，避免闪烁
+  try {
+    var _t = localStorage.getItem('hanlab-theme'); if (_t) document.documentElement.dataset.theme = _t;
+    var _f = localStorage.getItem('hanlab-font'); if (_f) document.documentElement.dataset.fontSize = _f;
+  } catch (e) {}
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header>
+  <div class="topctl" id="topctl" title="显示设置">
+    <button class="btn" id="themeBtn" title="日夜切换">🌙 夜</button>
+    <span class="fontgrp" title="字体大小">
+      <button class="btn fsbtn" data-fs="s" title="小字">小</button>
+      <button class="btn fsbtn" data-fs="m" title="标准">中</button>
+      <button class="btn fsbtn" data-fs="l" title="大字">大</button>
+    </span>
+  </div>
   <h1>历史与历法研究工具 <span>· 二十四史天象大表与四库全书勘误</span></h1>
   <p>大量的天文天象无法在星图推算中配对，这说明信史可能被删减，移位，篡改，有待更多人来纠正和考查。天象分布极不均匀，某些朝代的天象密度远超正常值。说明可能存在移花接木。取材《二十四史》全文（Kanripo 四库本，含页标）；逐条抽取十五类天象记载（含上古三皇五帝至夏的 13 条无绝对纪年记录）→ 年号状态机定自述年 → 天文引擎重算朔望月与日食/月食（其余十三类以历日指纹与纪年定年，不做星历比对）→ 对照十三座都城可见性 → 判定完美匹配（是/否）与偏差（天）。同一天象跨史书只保留最早/最可靠的一条（史书·卷），其余史书的追述并入最末「互证」。</p>
 </header>
@@ -18,6 +33,7 @@
   <nav class="tabs" id="tabs">
     <button data-tab="table" class="on">大表</button>
     <button data-tab="stats">统计分析</button>
+    <button data-tab="events">历史事件</button>
     <button data-tab="collation">四库全书勘误</button>
     <button data-tab="about">方法说明</button>
   </nav>
@@ -105,6 +121,64 @@
     <div class="panel"><h3>按史书 <span class="muted" style="font-weight:400;font-size:12px">（统计全部类型；已配对 = 日/月食已与推算天象配对；天象偏差 0 = 推算食日与记载干支日同日；偏差 0 率 = 天象偏差 0 ÷ 已配对；平均|天象偏差| = 已配对记录干支日与推算食日差绝对值的均值；月相偏差 0 率 / 平均|月相偏差| 同理按月相偏差值统计；都城可见 = 地点字段为「都城可见」；无匹配 / 无法定年为 detail 明细；点表头可排序）</span></h3><div id="stBook"></div></div>
     <div class="panel"><h3>按朝代 <span class="muted" style="font-weight:400;font-size:12px">（已配对 / 天象偏差 0 / 月相偏差指标同上；点表头可排序）</span></h3><div id="stDyn"></div></div>
     <div class="panel"><h3>高频年号（前 20）</h3><div id="stEra"></div></div>
+  </section>
+
+  <!-- ================= 历史事件 ================= -->
+  <section id="tab-events" hidden>
+    <div class="panel">
+      <h3>历史事件 <span class="muted" style="font-weight:400;font-size:12px">（二十四史本纪／世家／表中的带时间记载；按朝代分片懒加载，首屏不全量下载）</span></h3>
+      <p class="muted" style="font-size:12.5px;line-height:1.8;margin:0 0 8px">
+        抽取口径：只取纪传体编年骨架（本纪、世家、表），以年号状态机定纪年，每个日期锚点（年号／年数／月份）起一段事件，保留原文。
+        <b>互证</b>：同日期（年+月+干支日，或年+月）且文本 2-gram 相似度达阈值的跨书记载合并为互证组，各书保留独立行、互指来源书目。
+        <b>时间冲突</b>：句首特征相同但纪年不同的记载不合并，拆为独立记录并标「时间冲突」，各自保留来源书目，待考。
+        事件类型按关键词启发式分类（军事／灾异／天文／外交／政治／经济／文化／社会／其他），仅供筛选参考。
+      </p>
+      <div class="toolbar" style="margin-bottom:8px">
+        <input id="eq" placeholder="搜索：原文 / 年号 / 帝王 / 干支 / 书名…">
+        <select id="eBook"><option value="">全部史书</option></select>
+        <select id="eDyn"><option value="">全部朝代</option></select>
+        <select id="eCat"><option value="">全部类型</option></select>
+        <select id="ePrec">
+          <option value="">全部精度</option>
+          <option value="年月日">年月日</option>
+          <option value="年月">年月</option>
+          <option value="年">年</option>
+        </select>
+        <label class="chk"><input type="checkbox" id="eCorrOnly"> 仅互证</label>
+        <label class="chk"><input type="checkbox" id="eConflictOnly"> 仅时间冲突</label>
+        <input id="eYMin" type="number" placeholder="公元年 起" style="width:110px" title="公元年下限（公元前用负数）">
+        <input id="eYMax" type="number" placeholder="公元年 止" style="width:110px" title="公元年上限（公元前用负数）">
+        <select id="eSort">
+          <option value="year">按公元年 ↑</option>
+          <option value="year_d">按公元年 ↓</option>
+          <option value="id">按编号 ↑</option>
+          <option value="book">按史书顺序</option>
+        </select>
+        <button class="btn" id="eReset">重置</button>
+        <button class="btn" id="eLoadAll" title="一次性加载全部 16 个朝代分片（约 13 MB）">加载全部</button>
+        <span class="sp"></span>
+        <span class="count" id="eCount"></span>
+      </div>
+      <div class="tablewrap">
+        <table id="tblEv">
+          <thead><tr>
+            <th>编号</th>
+            <th>公元年</th>
+            <th>年月日（纪年）</th>
+            <th>史书·卷</th>
+            <th>朝代</th>
+            <th>帝王</th>
+            <th>类型</th>
+            <th>日期原文</th>
+            <th>事件原文</th>
+            <th>来源／互证</th>
+            <th>标记</th>
+          </tr></thead>
+          <tbody id="evBody"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="ePager"></div>
+    </div>
   </section>
 
   <!-- ================= 四库全书勘误 ================= -->
@@ -226,6 +300,7 @@
 <script src="data/output/lunar_series.js"></script>
 <script src="data/output/records_scored.js"></script>
 <script src="data/output/collation.js"></script>
+<script src="data/output/events_index.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
