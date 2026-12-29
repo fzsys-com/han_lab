@@ -3,6 +3,14 @@
   // 数据由 data/output/records_scored.js 注入（window.__RECORDS__），见 tools/z24_score.py
   var RAW = (typeof window.__RECORDS__ !== 'undefined') ? window.__RECORDS__ : [];
   var DATA = RAW;
+  var CUR_TAB = 'table';   // 当前 tab：大表/统计用星象 KPI，勘误用勘误 KPI，关于页隐藏
+
+  function kpiCards(arr){
+    return arr.map(function(a){
+      return '<div class="kpi"><div class="v"'+(a[3]?' style="color:'+a[3]+'"':'')+'>'+a[0]+'</div><div class="l">'+a[1]+' <small>'+a[2]+'</small></div></div>';
+    }).join('');
+  }
+  function showKpis(on){ document.getElementById('kpis').style.display = on ? '' : 'none'; }
 
   var STATUS_CN = { '已配对':'已配对', '未配对':'未配对' };
   var DETAIL_CN = {
@@ -139,6 +147,7 @@
   }
 
   function renderKpis(rows){
+    if(CUR_TAB === 'collation') return;   // 勘误 tab 由 renderCollKpis 接管
     var n = rows.length;
     var paired = rows.filter(function(r){ return r.status==='已配对'; }).length;
     var unpaired = rows.filter(function(r){ return r.status==='未配对'; }).length;
@@ -168,9 +177,7 @@
       [corr, '他书互证', '同一事件另见 ≥1 部书（已并入互证）', '#e3b341'],
       [rows.filter(function(r){ return r.ver==='异'; }).length, '他本有异文', '与维基文库本对校文字有异', '#f0883a']
     ];
-    document.getElementById('kpis').innerHTML = arr.map(function(a){
-      return '<div class="kpi"><div class="v"'+(a[3]?' style="color:'+a[3]+'"':'')+'>'+a[0]+'</div><div class="l">'+a[1]+' <small>'+a[2]+'</small></div></div>';
-    }).join('');
+    document.getElementById('kpis').innerHTML = kpiCards(arr);
   }
 
   // ---------------- 表格 ----------------
@@ -809,9 +816,33 @@
     });
     return units;
   }
+  // 勘误 tab 顶部卡片：随当前筛选（书/类别/来源/批次/搜索）与折叠状态更新
+  function renderCollKpis(rows, units){
+    if(CUR_TAB !== 'collation') return;
+    function cCount(cat){ return rows.filter(function(r){ return r.cat === cat; }).length; }
+    var books = {};
+    rows.forEach(function(r){ if(r.book && r.book !== '（各书通用）') books[r.book] = 1; });
+    var arr = [
+      [rows.length, '当前勘误条数', '筛选后 / 总 ' + CALL.length, '#e6edf3'],
+      [units.length, CSTAT.folded ? '折叠组数' : '当前条数', CSTAT.folded ? '折叠开 · 同字替换合并为组' : '折叠关 · 逐条显示', '#58a6ff'],
+      [rows.filter(function(r){ return r.src === '自动'; }).length, '自动校勘', '程序逐字对校', '#3fb950'],
+      [rows.filter(function(r){ return r.src === '公开'; }).length, '公开记录', '人工校勘公开条目', '#e3b341'],
+      [Object.keys(books).length, '涉及书数', '不含各书通用字形异体', '#79c0ff'],
+      [cCount('异文'), '异文', '同位文字不同', '#f0883a'],
+      [cCount('改字'), '改字', '文字被替换', '#d2a8ff'],
+      [cCount('改字·违碍避讳'), '避讳改字', '避讳改字（如元→玄）', '#bc8cff'],
+      [cCount('他本多字'), '他本多字', '四库本缺字', '#56d4dd'],
+      [cCount('四库脱字'), '四库脱字', '他本缺字', '#56d4dd'],
+      [cCount('字形异体'), '字形异体', '仅异体字形不同', '#8b98a8'],
+      [rows.filter(function(r){ return (r.batch||'维基文库') === '维基文库'; }).length, '维基文库批次', '第一批 · 对维基文库本', '#58a6ff'],
+      [rows.filter(function(r){ return r.batch === '永乐大典'; }).length, '永乐大典批次', '第二批 · 对永乐大典残本', '#3fb950']
+    ];
+    document.getElementById('kpis').innerHTML = kpiCards(arr);
+  }
   function drawColl(){
     var rows = collFilter();
     var units = CSTAT.folded ? foldColl(rows) : rows.map(function(r){ return {single: r}; });
+    renderCollKpis(rows, units);
     var pages = Math.max(1, Math.ceil(units.length/CSTAT.size));
     if(CSTAT.page>pages) CSTAT.page = pages;
     var start = (CSTAT.page-1)*CSTAT.size, end = Math.min(start+CSTAT.size, units.length);
@@ -904,7 +935,10 @@
       document.querySelectorAll('#tabs button').forEach(function(x){ x.classList.remove('on'); });
       b.classList.add('on');
       ['table','stats','collation','about'].forEach(function(t){ document.getElementById('tab-'+t).hidden = (t!==b.getAttribute('data-tab')); });
-      if(b.getAttribute('data-tab')==='stats') renderStats();
+      CUR_TAB = b.getAttribute('data-tab');
+      if(CUR_TAB === 'about'){ showKpis(false); }
+      else if(CUR_TAB === 'collation'){ showKpis(true); drawColl(); }
+      else { showKpis(true); renderKpis(view); if(CUR_TAB === 'stats') renderStats(); }
     };
   });
 
