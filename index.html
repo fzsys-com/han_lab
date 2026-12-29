@@ -34,6 +34,7 @@
     <button data-tab="table" class="on">大表</button>
     <button data-tab="stats">统计分析</button>
     <button data-tab="events">历史事件</button>
+    <button data-tab="poems">诗句时间尺度</button>
     <button data-tab="collation">四库全书勘误</button>
     <button data-tab="about">方法说明</button>
   </nav>
@@ -184,6 +185,49 @@
         </table>
       </div>
       <div class="pager" id="ePager"></div>
+    </div>
+  </section>
+
+  <!-- ================= 诗句时间尺度 ================= -->
+  <section id="tab-poems" hidden>
+    <div class="panel">
+      <h3>诗句时间尺度 <span class="muted" style="font-weight:400;font-size:12px" id="poemSub">（诗词歌赋中王朝长度／时间尺度句摘录，史书除外；懒加载）</span></h3>
+      <p class="muted" id="poemMeta" style="font-size:12.5px;line-height:1.8;margin:0 0 8px">数据加载中…</p>
+      <div class="toolbar" style="margin-bottom:8px">
+        <input id="pq" placeholder="搜索：诗句 / 时间表述 / 锚 / 作者 / 篇名 / 书目…">
+        <select id="pTier"><option value="">全部层级</option></select>
+        <select id="pDyn"><option value="">全部朝代</option></select>
+        <select id="pBook"><option value="">全部书目</option></select>
+        <label class="chk"><input type="checkbox" id="pSiku"> 仅四库本</label>
+        <label class="chk"><input type="checkbox" id="pMixed"> 仅版本对照</label>
+        <select id="pSort">
+          <option value="id">按编号 ↑</option>
+          <option value="tier">按层级</option>
+          <option value="author">按作者</option>
+          <option value="dyn">按朝代</option>
+        </select>
+        <button class="btn" id="pReset">重置</button>
+        <span class="sp"></span>
+        <span class="count" id="pCount"></span>
+      </div>
+      <div class="tablewrap">
+        <table id="tblPoem">
+          <thead><tr>
+            <th>编号</th>
+            <th>层级</th>
+            <th>诗句</th>
+            <th>时间表述</th>
+            <th>锚</th>
+            <th>作者</th>
+            <th>朝代</th>
+            <th>篇名</th>
+            <th>来源书目</th>
+            <th>版本说明</th>
+          </tr></thead>
+          <tbody id="poemBody"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="pPager"></div>
     </div>
   </section>
 

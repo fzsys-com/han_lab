@@ -1139,6 +1139,180 @@
     evEnsureAndDraw();
   }
 
+  // ---------------- 诗句时间尺度（懒加载 data/output/poems.js） ----------------
+  var PO = null;             // window.__POEMS__（加载后非空）
+  var PO_LOADING = false;
+  var PO_WAIT = [];
+  var PO_TIER_ORDER = ['实指', '年号纪年', '虚指(强尺度)', '虚指'];
+  var PO_STATE = { q:'', tier:'', dyn:'', book:'', siku:false, mixed:false, sort:'id', page:1, size:50, view:[], inited:false };
+
+  function poDecode(t){
+    return { id:t[0], tier:t[1], text:t[2], expr:t[3], anchor:t[4], author:t[5], dynasty:t[6],
+             poem:t[7], siku:!!t[8], mixed:!!t[9], vnote:t[10],
+             srcs:(t[11] || []).map(function(s){ return { book:s[0], vol:s[1], siku:!!s[2] }; }) };
+  }
+  function poRows(){ return (PO && PO.rows ? PO.rows : []).map(poDecode); }
+  function poLoad(cb){
+    if (PO) { cb && cb(); return; }
+    if (PO_LOADING) { PO_WAIT.push(cb || null); return; }
+    PO_LOADING = true;
+    var sc = document.createElement('script');
+    sc.src = 'data/output/poems.js';
+    sc.onload = function(){
+      PO = (typeof window.__POEMS__ !== 'undefined') ? window.__POEMS__ : null;
+      PO_LOADING = false;
+      var waits = PO_WAIT.slice(); PO_WAIT = [];
+      waits.concat(cb || []).forEach(function(f){ f && f(); });
+    };
+    sc.onerror = function(){
+      PO_LOADING = false;
+      var waits = PO_WAIT.slice(); PO_WAIT = [];
+      document.getElementById('poemMeta').textContent = '数据文件 data/output/poems.js 加载失败（请运行 python3 tools/z24_poems.py 生成）。';
+      waits.concat(cb || []).forEach(function(f){ f && f(); });
+    };
+    document.head.appendChild(sc);
+  }
+  function poFilter(){
+    var q = PO_STATE.q.trim().toLowerCase();
+    var out = poRows().filter(function(r){
+      if (PO_STATE.tier && r.tier !== PO_STATE.tier) return false;
+      if (PO_STATE.dyn && r.dynasty !== PO_STATE.dyn) return false;
+      if (PO_STATE.siku && !r.siku) return false;
+      if (PO_STATE.mixed && !r.mixed) return false;
+      if (PO_STATE.book && !r.srcs.some(function(s){ return s.book === PO_STATE.book; })) return false;
+      if (q) {
+        var hay = (r.text + ' ' + r.expr + ' ' + r.anchor + ' ' + r.author + ' ' + r.dynasty + ' ' +
+                   r.poem + ' ' + r.srcs.map(function(s){ return s.book; }).join(' ') + ' ' + r.vnote).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    out.sort(function(a, b){
+      if (PO_STATE.sort === 'tier') {
+        var ta = PO_TIER_ORDER.indexOf(a.tier), tb = PO_TIER_ORDER.indexOf(b.tier);
+        if (ta !== tb) return ta - tb;
+      } else if (PO_STATE.sort === 'author') {
+        var aa = a.author || '　', ab = b.author || '　';
+        if (aa !== ab) return aa < ab ? -1 : 1;
+      } else if (PO_STATE.sort === 'dyn') {
+        var da = a.dynasty || '　', db = b.dynasty || '　';
+        if (da !== db) return da < db ? -1 : 1;
+      }
+      return a.id < b.id ? -1 : 1;
+    });
+    return out;
+  }
+  function renderPoKpis(rows){
+    if (CUR_TAB !== 'poems' || !PO) return;
+    var c = (PO.meta || {}).counts || {};
+    document.getElementById('kpis').innerHTML = kpiCards([
+      [PO.total.toLocaleString(), '诗句总条数', '生成于 ' + ((PO.meta || {}).generated || '—')],
+      [rows.length.toLocaleString(), '当前筛选', ''],
+      [((c.tiers || {})['实指'] || 0).toLocaleString(), '实指', '可指王朝长度/确切年数'],
+      [((c.tiers || {})['年号纪年'] || 0).toLocaleString(), '年号纪年', '断代参考'],
+      [((c.tiers || {})['虚指(强尺度)'] || 0).toLocaleString(), '虚指·强尺度', '千年/万年等大数'],
+      [((c.tiers || {})['虚指'] || 0).toLocaleString(), '虚指', '兴亡/古今语境'],
+      [(c.siku_only || 0).toLocaleString(), '仅见四库本', '篡改风险较高'],
+      [(c.author_filled || 0).toLocaleString(), '作者已考', '余 ' + (c.author_still_unknown || 0).toLocaleString() + ' 条待考'],
+    ]);
+  }
+  function poSrcTxt(r){
+    return r.srcs.map(function(s){
+      return '《' + s.book + '》' + (s.vol ? ' ' + s.vol.replace(/^#+\s*/, '') : '') + (s.siku ? ' <span class="muted">(四库)</span>' : '');
+    }).join('<br>');
+  }
+  function drawPoems(){
+    if (!PO) return;
+    var rows = poFilter();
+    PO_STATE.view = rows;
+    renderPoKpis(rows);
+    var pages = Math.max(1, Math.ceil(rows.length / PO_STATE.size));
+    if (PO_STATE.page > pages) PO_STATE.page = pages;
+    var start = (PO_STATE.page - 1) * PO_STATE.size, end = Math.min(start + PO_STATE.size, rows.length);
+    var parts = [];
+    for (var i = start; i < end; i++) {
+      var r = rows[i];
+      var ver = [];
+      if (r.siku) ver.push('<span class="ev-conf">仅四库本</span>');
+      if (r.mixed) ver.push('<span class="ev-corr">版本对照</span>');
+      if (r.vnote) ver.push('<span class="muted">' + esc(r.vnote) + '</span>');
+      parts.push('<tr>' +
+        '<td class="num">' + esc(r.id) + '</td>' +
+        '<td>' + esc(r.tier) + '</td>' +
+        '<td class="ev-text"><span class="t" title="' + esc(r.text) + '">' + highlight(r.text, PO_STATE.q.trim()) + '</span></td>' +
+        '<td class="num">' + esc(r.expr) + '</td>' +
+        '<td>' + esc(r.anchor) + '</td>' +
+        '<td>' + esc(r.author || '—') + '</td>' +
+        '<td>' + esc(r.dynasty || '—') + '</td>' +
+        '<td>' + esc(r.poem || '—') + '</td>' +
+        '<td>' + poSrcTxt(r) + '</td>' +
+        '<td>' + (ver.length ? ver.join(' ') : '<span class="muted">—</span>') + '</td>' +
+      '</tr>');
+    }
+    document.getElementById('poemBody').innerHTML = parts.join('') || '<tr><td colspan="10" class="ev-loading">无符合条件的记录。</td></tr>';
+    document.getElementById('pCount').textContent = '共 ' + rows.length.toLocaleString() + ' 条 / 全部 ' + PO.total.toLocaleString() + ' 条';
+    var pg = document.getElementById('pPager');
+    var html = '<button id="pmFirst" ' + (PO_STATE.page <= 1 ? 'disabled' : '') + '>« 首页</button>' +
+      '<button id="pmPrev" ' + (PO_STATE.page <= 1 ? 'disabled' : '') + '>‹ 上一页</button>' +
+      '<span class="info">第 ' + PO_STATE.page + ' / ' + pages + ' 页 · 每页 ' + PO_STATE.size + ' 条</span>' +
+      '<button id="pmNext" ' + (PO_STATE.page >= pages ? 'disabled' : '') + '>下一页 ›</button>' +
+      '<button id="pmLast" ' + (PO_STATE.page >= pages ? 'disabled' : '') + '>末页 »</button>' +
+      '<select id="pmSize" style="background:var(--panel);color:var(--fg);border:1px solid var(--line2);border-radius:5px;padding:4px 8px">' +
+      [50, 100, 200].map(function(n){ return '<option value="' + n + '"' + (n === PO_STATE.size ? ' selected' : '') + '>' + n + ' 条/页</option>'; }).join('') + '</select>';
+    pg.innerHTML = html;
+    function go(p){ PO_STATE.page = p; drawPoems(); }
+    document.getElementById('pmFirst').onclick = function(){ go(1); };
+    document.getElementById('pmPrev').onclick = function(){ go(Math.max(1, PO_STATE.page - 1)); };
+    document.getElementById('pmNext').onclick = function(){ go(Math.min(pages, PO_STATE.page + 1)); };
+    document.getElementById('pmLast').onclick = function(){ go(pages); };
+    document.getElementById('pmSize').onchange = function(){ PO_STATE.size = parseInt(this.value, 10); PO_STATE.page = 1; drawPoems(); };
+  }
+  function poEnsureAndDraw(){
+    var countEl = document.getElementById('pCount');
+    if (PO) { drawPoems(); return; }
+    countEl.textContent = '数据加载中…';
+    poLoad(function(){ if (PO) drawPoems(); });
+  }
+  function initPoems(){
+    if (PO_STATE.inited) { poEnsureAndDraw(); return; }
+    PO_STATE.inited = true;
+    poLoad(function(){
+      if (!PO) return;
+      var meta = PO.meta || {};
+      var tierDesc = meta.tiers || {};
+      var sub = document.getElementById('poemSub');
+      if (meta.title) sub.textContent = '（' + meta.title + (meta.generated ? ' · 生成于 ' + meta.generated : '') + '）';
+      var m = [];
+      m.push('<b>层级</b>：' + PO_TIER_ORDER.map(function(t){ return '<b>' + esc(t) + '</b>（' + esc(tierDesc[t] || '') + '）'; }).join('；') + '。');
+      if (meta.methodology && meta.methodology.length) {
+        m.push('<b>方法</b>：' + meta.methodology.map(esc).join('；') + '。');
+      }
+      if (meta.version_note) m.push('<b>版本</b>：' + esc(meta.version_note) + '。');
+      if (meta.corpus && meta.corpus.lib) m.push('<b>语料</b>：' + esc(meta.corpus.lib) + '。');
+      document.getElementById('poemMeta').innerHTML = m.join('<br>');
+      fillSelect(document.getElementById('pTier'), PO_TIER_ORDER, function(t){ return t + '（' + (((PO.meta || {}).counts || {}).tiers || {})[t] + '）'; });
+      fillSelect(document.getElementById('pDyn'), PO.dyns || []);
+      fillSelect(document.getElementById('pBook'), PO.books || []);
+    });
+    document.getElementById('pq').addEventListener('input', function(){ PO_STATE.q = this.value; PO_STATE.page = 1; poEnsureAndDraw(); });
+    document.getElementById('pTier').addEventListener('change', function(){ PO_STATE.tier = this.value; PO_STATE.page = 1; poEnsureAndDraw(); });
+    document.getElementById('pDyn').addEventListener('change', function(){ PO_STATE.dyn = this.value; PO_STATE.page = 1; poEnsureAndDraw(); });
+    document.getElementById('pBook').addEventListener('change', function(){ PO_STATE.book = this.value; PO_STATE.page = 1; poEnsureAndDraw(); });
+    document.getElementById('pSiku').addEventListener('change', function(){ PO_STATE.siku = this.checked; PO_STATE.page = 1; poEnsureAndDraw(); });
+    document.getElementById('pMixed').addEventListener('change', function(){ PO_STATE.mixed = this.checked; PO_STATE.page = 1; poEnsureAndDraw(); });
+    document.getElementById('pSort').addEventListener('change', function(){ PO_STATE.sort = this.value; PO_STATE.page = 1; poEnsureAndDraw(); });
+    document.getElementById('pReset').onclick = function(){
+      PO_STATE.q = ''; PO_STATE.tier = ''; PO_STATE.dyn = ''; PO_STATE.book = '';
+      PO_STATE.siku = false; PO_STATE.mixed = false; PO_STATE.sort = 'id'; PO_STATE.page = 1;
+      ['pq', 'pTier', 'pDyn', 'pBook', 'pSort'].forEach(function(id){ document.getElementById(id).value = ''; });
+      document.getElementById('pSort').value = 'id';
+      document.getElementById('pSiku').checked = false;
+      document.getElementById('pMixed').checked = false;
+      poEnsureAndDraw();
+    };
+    poEnsureAndDraw();
+  }
+
   // 右上角：日夜切换 + 三挡字号
   (function initTopctl(){
     var btn = document.getElementById('themeBtn');
@@ -1171,11 +1345,12 @@
     b.onclick = function(){
       document.querySelectorAll('#tabs button').forEach(function(x){ x.classList.remove('on'); });
       b.classList.add('on');
-      ['table','stats','events','collation','about'].forEach(function(t){ document.getElementById('tab-'+t).hidden = (t!==b.getAttribute('data-tab')); });
+      ['table','stats','events','poems','collation','about'].forEach(function(t){ document.getElementById('tab-'+t).hidden = (t!==b.getAttribute('data-tab')); });
       CUR_TAB = b.getAttribute('data-tab');
       if(CUR_TAB === 'about'){ showKpis(false); }
       else if(CUR_TAB === 'collation'){ showKpis(true); drawColl(); }
       else if(CUR_TAB === 'events'){ showKpis(true); initEvents(); }
+      else if(CUR_TAB === 'poems'){ showKpis(true); initPoems(); }
       else { showKpis(true); renderKpis(view); if(CUR_TAB === 'stats') renderStats(); }
     };
   });
@@ -1196,7 +1371,7 @@
     for (var i = 0; i < view.length; i++) if (view[i].id === hashTab) { idx = i; break; }
     if (idx >= 0) { state.page = Math.floor(idx / state.size) + 1; state.open = hashTab; renderTable(); }
   }
-  if (hashTab === 'stats' || hashTab === 'about' || hashTab === 'collation' || hashTab === 'events') {
+  if (hashTab === 'stats' || hashTab === 'about' || hashTab === 'collation' || hashTab === 'events' || hashTab === 'poems') {
     var tb = document.querySelector('#tabs button[data-tab="' + hashTab + '"]');
     if (tb) tb.click();
   }
